@@ -17,7 +17,7 @@ export const orangehrm: Project = {
   label: 'Personal project',
   tags: ['Automation', 'API'],
   featured: false,
-  order: 4,
+  order: 6,
   techStack: [
     'Cypress',
     'JavaScript',

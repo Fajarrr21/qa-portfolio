@@ -5,9 +5,20 @@ import { goVsNode } from '@/content/projects/go-vs-node';
 import { ecommerce } from '@/content/projects/ecommerce';
 import { bugHunting } from '@/content/projects/bug-hunting';
 import { parabank } from '@/content/projects/parabank';
+import { playwrightToolshop } from '@/content/projects/playwright-toolshop';
+import { jmeterQuickpizza } from '@/content/projects/jmeter-quickpizza';
 
 // Registrasi project. Menambah project baru = tambah satu file lalu daftarkan di sini.
-const ALL: Project[] = [parabank, orangehrm, cardsSchoolV3, goVsNode, ecommerce, bugHunting];
+const ALL: Project[] = [
+  parabank,
+  orangehrm,
+  cardsSchoolV3,
+  goVsNode,
+  playwrightToolshop,
+  jmeterQuickpizza,
+  ecommerce,
+  bugHunting,
+];
 
 /** Di dev semua project tampil; di production (build) draft disembunyikan. */
 export const isDev = process.env.NODE_ENV !== 'production';

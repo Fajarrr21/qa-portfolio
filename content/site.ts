@@ -274,8 +274,10 @@ export const site = {
   // About - Tools (§7.5). Nama tool tidak diterjemahkan.
   tools: [
     'Cypress',
+    'Playwright',
     'Postman',
     'k6',
+    'JMeter',
     'GitHub Actions',
     'Jira',
     'Zephyr',

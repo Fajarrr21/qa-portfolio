@@ -17,7 +17,7 @@ export const bugHunting: Project = {
   label: 'Personal project',
   tags: ['Manual'],
   featured: false,
-  order: 6,
+  order: 8,
   // techStack tidak diterjemahkan (nama tool apa adanya).
   techStack: ['Cypress', 'Chrome DevTools'],
   metrics: [

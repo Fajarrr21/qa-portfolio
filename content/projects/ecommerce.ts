@@ -17,7 +17,7 @@ export const ecommerce: Project = {
   label: 'Personal project',
   tags: ['Automation', 'API'],
   featured: false,
-  order: 5,
+  order: 7,
   techStack: [
     'Cypress',
     'JavaScript',
