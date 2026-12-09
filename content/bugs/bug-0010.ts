@@ -30,9 +30,9 @@ export const bug0010: Bug = {
     id: 'Posisi bingkai berbeda dari desain, dan berbeda pula antar layar.',
   },
   investigation: {
-    en: 'This was logged three times during the review, once per screen, before the pattern was obvious. Keeping the three separate would have padded the count; merging them says something the individual entries do not, which is that the frame is positioned by hand on each screen rather than coming from one shared rule. That reading changes what a developer should fix - not three positions, but the absence of a shared component.',
-    id: 'Temuan ini tercatat tiga kali selama review, satu per layar, sebelum polanya terlihat jelas. Membiarkannya terpisah hanya akan menggelembungkan jumlah; menggabungkannya menyampaikan sesuatu yang tidak disampaikan entri satuannya, yaitu bahwa bingkai itu diposisikan manual di tiap layar alih-alih berasal dari satu aturan bersama. Pembacaan itu mengubah apa yang harus diperbaiki developer - bukan tiga posisi, melainkan ketiadaan komponen bersama.',
+    en: 'This was logged three times during the review, once per screen, before the pattern was obvious. Keeping the three separate would have padded the count. Merging them says something the individual entries do not, which is that the frame is positioned by hand on each screen rather than coming from one shared rule. That reading changes what a developer should fix: not three positions, but the absence of a shared component.',
+    id: 'Temuan ini tercatat tiga kali selama review, satu per layar, sebelum polanya terlihat jelas. Membiarkannya terpisah hanya akan menggelembungkan jumlah. Menggabungkannya menyampaikan sesuatu yang tidak disampaikan entri satuannya, yaitu bahwa bingkai itu diposisikan manual di tiap layar alih-alih berasal dari satu aturan bersama. Pembacaan itu mengubah apa yang harus diperbaiki developer: bukan tiga posisi, melainkan ketiadaan komponen bersama.',
   },
   evidence: [],
-  status: { en: 'Valid - reported to the developer', id: 'Valid - dilaporkan ke developer' },
+  status: { en: 'Valid, reported to the developer', id: 'Valid, dilaporkan ke developer' },
 };

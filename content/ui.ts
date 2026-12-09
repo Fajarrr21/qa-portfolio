@@ -30,7 +30,7 @@ export const ui = {
   },
 
   home: {
-    heroCta: { en: 'Explore my work', id: 'Lihat proyek saya' },
+    heroCta: { en: 'See the case studies', id: 'Lihat studi kasus' },
     downloadCv: { en: 'Download CV', id: 'Unduh CV' },
     whatIDoEyebrow: { en: 'What I do', id: 'Yang saya kerjakan' },
     whatIDoTitle: {
@@ -72,7 +72,7 @@ export const ui = {
     toolsEyebrow: { en: 'Tools', id: 'Tools' },
     toolsTitle: { en: 'What I work with', id: 'Yang saya pakai' },
     journeyRailNote: {
-      en: 'Manual testing runs continuously beneath the milestones above - automation is added on top, not in its place.',
+      en: 'Manual testing runs continuously beneath the milestones above. Automation is added on top, not in its place.',
       id: 'Manual testing berjalan terus di bawah seluruh milestone di atas. Automation ditambahkan di atasnya, bukan menggantikannya.',
     },
   },
@@ -99,16 +99,16 @@ export const ui = {
   contact: {
     metaTitle: { en: 'Contact', id: 'Kontak' },
     eyebrow: { en: 'Contact', id: 'Kontak' },
-    title: { en: "Let's connect", id: 'Mari terhubung' },
+    title: { en: 'Get in touch', id: 'Hubungi saya' },
     description: {
-      en: 'Open to QA Engineer opportunities, testing projects, and collaborations.',
-      id: 'Terbuka untuk peluang sebagai QA Engineer, proyek pengujian, dan kolaborasi.',
+      en: 'Open to QA Engineer roles and testing work.',
+      id: 'Terbuka untuk posisi QA Engineer dan pekerjaan pengujian.',
     },
     // Status ketersediaan - ditampilkan di atas kartu kanal kontak.
     statusTitle: { en: 'Open to opportunities', id: 'Terbuka untuk peluang' },
     statusDetail: {
-      en: 'QA Engineer roles - remote, hybrid, or onsite.',
-      id: 'Peran QA Engineer - remote, hybrid, maupun onsite.',
+      en: 'QA Engineer roles: remote, hybrid, or onsite.',
+      id: 'Peran QA Engineer: remote, hybrid, maupun onsite.',
     },
     basedIn: { en: 'Based in', id: 'Berbasis di' },
     respondNote: {
@@ -130,8 +130,8 @@ export const ui = {
     eyebrow: { en: 'Documentation', id: 'Dokumentasi' },
     title: { en: 'How I document testing', id: 'Cara saya mendokumentasikan pengujian' },
     description: {
-      en: 'Testing is only half the job; the other half is writing it down so other people can act on it. These are the three documents I produce most, shown as structure and judgement rather than pasted in full.',
-      id: 'Menguji baru separuh pekerjaan; separuhnya lagi adalah menuliskannya supaya orang lain bisa menindaklanjuti. Ini tiga dokumen yang paling sering saya buat, ditampilkan sebagai struktur dan pertimbangan, bukan tempelan utuh.',
+      en: 'Testing is only half the job. The other half is writing it down so other people can act on it. These are the three documents I produce most, shown as structure and judgement rather than pasted in full.',
+      id: 'Menguji baru separuh pekerjaan. Separuhnya lagi adalah menuliskannya supaya orang lain bisa menindaklanjuti. Ini tiga dokumen yang paling sering saya buat, ditampilkan sebagai struktur dan pertimbangan, bukan tempelan utuh.',
     },
     onThisPage: { en: 'On this page', id: 'Di halaman ini' },
     structure: { en: 'Document structure', id: 'Kerangka dokumen' },
@@ -157,7 +157,7 @@ export const ui = {
     measurementIntegrity: { en: 'Measurement integrity', id: 'Integritas pengukuran' },
     architecture: { en: 'Architecture', id: 'Arsitektur' },
     implementation: { en: 'Implementation', id: 'Implementasi' },
-    resultsThroughput: { en: 'Results - throughput', id: 'Hasil - throughput' },
+    resultsThroughput: { en: 'Results: throughput', id: 'Hasil: throughput' },
     results: { en: 'Results', id: 'Hasil' },
     findings: { en: 'Findings that held a release', id: 'Temuan yang menahan rilis' },
     findingImpact: { en: 'If it had shipped', id: 'Kalau lolos ke production' },
@@ -167,8 +167,8 @@ export const ui = {
     bugLog: { en: 'Bug log', id: 'Catatan bug' },
     links: { en: 'Links', id: 'Tautan' },
     illustrative: {
-      en: 'Illustrative example - not production code',
-      id: 'Contoh ilustratif - bukan kode production',
+      en: 'Illustrative example, not production code',
+      id: 'Contoh ilustratif, bukan kode production',
     },
   },
 
@@ -181,8 +181,8 @@ export const ui = {
     investigation: { en: 'Investigation', id: 'Investigasi' },
     viewDetail: { en: 'View detail', id: 'Lihat detail' },
     emptyLog: {
-      en: 'No bugs published yet. This is a template - each bug is one file under content/bugs/, recording id, title, severity, type, context, steps, expected, actual, investigation, evidence, and status.',
-      id: 'Belum ada bug yang dipublikasikan. Ini template - satu bug adalah satu file di content/bugs/, berisi id, judul, severity, tipe, konteks, langkah, hasil yang diharapkan, hasil aktual, investigasi, bukti, dan status.',
+      en: 'No bugs published yet. This is a template. Each bug is one file under content/bugs/, recording id, title, severity, type, context, steps, expected, actual, investigation, evidence, and status.',
+      id: 'Belum ada bug yang dipublikasikan. Ini template. Satu bug adalah satu file di content/bugs/, berisi id, judul, severity, tipe, konteks, langkah, hasil yang diharapkan, hasil aktual, investigasi, bukti, dan status.',
     },
   },
 

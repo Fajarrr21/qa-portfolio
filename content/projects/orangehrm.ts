@@ -17,7 +17,7 @@ export const orangehrm: Project = {
   label: 'Personal project',
   tags: ['Automation', 'API'],
   featured: false,
-  order: 6,
+  order: 7,
   techStack: [
     'Cypress',
     'JavaScript',
@@ -47,8 +47,8 @@ export const orangehrm: Project = {
     },
   ],
   objective: {
-    en: 'Cover the Login, Forgot Password, and Directory flows end to end - including UI, responsive, negative, and timing checks - and validate a public REST API for status codes, response structure, and data types.',
-    id: 'Menutup alur Login, Forgot Password, dan Directory secara end-to-end - termasuk pemeriksaan UI, responsive, negatif, dan waktu respons - serta memvalidasi REST API publik untuk status code, struktur response, dan tipe data.',
+    en: 'Cover the Login, Forgot Password, and Directory flows end to end (including UI, responsive, negative, and timing checks) and validate a public REST API for status codes, response structure, and data types.',
+    id: 'Menutup alur Login, Forgot Password, dan Directory secara end-to-end (termasuk pemeriksaan UI, responsive, negatif, dan waktu respons), serta memvalidasi REST API publik untuk status code, struktur response, dan tipe data.',
   },
   scope: [
     {
@@ -144,8 +144,8 @@ export const orangehrm: Project = {
     },
     {
       module: {
-        en: 'API - Platzi Fake Store (25 tests)',
-        id: 'API - Platzi Fake Store (25 test)',
+        en: 'API: Platzi Fake Store (25 tests)',
+        id: 'API: Platzi Fake Store (25 test)',
       },
       scenarios: [
         {

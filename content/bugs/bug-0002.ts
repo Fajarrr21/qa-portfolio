@@ -30,13 +30,13 @@ export const bug0002: Bug = {
     id: 'Request ditolak dengan pesan validasi, dan tidak ada saldo yang berubah.',
   },
   actual: {
-    en: 'The server answers HTTP 200 with "Successfully transferred $-50". Money moves from the destination account back to the source account - the opposite of what was asked, out of an account that authorised nothing.',
-    id: 'Server membalas HTTP 200 dengan pesan "Successfully transferred $-50". Dana berpindah dari akun tujuan kembali ke akun sumber - kebalikan dari yang diminta, dari akun yang tidak mengotorisasi apa pun.',
+    en: 'The server answers HTTP 200 with "Successfully transferred $-50". Money moves from the destination account back to the source account, the opposite of what was asked, out of an account that authorised nothing.',
+    id: 'Server membalas HTTP 200 dengan pesan "Successfully transferred $-50". Dana berpindah dari akun tujuan kembali ke akun sumber, kebalikan dari yang diminta, dari akun yang tidak mengotorisasi apa pun.',
   },
   investigation: {
-    en: 'The sign is never validated, so the amount is applied arithmetically: subtracting a negative adds. The reversal is what makes this more than an input-validation gap - in a real bank it is an unauthorised withdrawal from whichever account is named as the destination. The test asserts this two ways: the response status, and a balance comparison through the API before and after, which does not depend on what the page happens to render.',
-    id: 'Tandanya tidak pernah divalidasi, jadi nominalnya diterapkan secara aritmetika: mengurangi bilangan negatif berarti menambah. Pembalikan arah inilah yang membuatnya lebih dari sekadar celah validasi input - di bank sungguhan ini adalah penarikan tanpa otorisasi dari akun mana pun yang disebut sebagai tujuan. Test-nya meng-assert dua arah: status respons, dan perbandingan saldo lewat API sebelum dan sesudah, yang tidak bergantung pada apa yang kebetulan dirender halaman.',
+    en: 'The sign is never validated, so the amount is applied arithmetically: subtracting a negative adds. The reversal is what makes this more than an input-validation gap. In a real bank it is an unauthorised withdrawal from whichever account is named as the destination. The test asserts this two ways: the response status, and a balance comparison through the API before and after, which does not depend on what the page happens to render.',
+    id: 'Tandanya tidak pernah divalidasi, jadi nominalnya diterapkan secara aritmetika: mengurangi bilangan negatif berarti menambah. Pembalikan arah inilah yang membuatnya lebih dari sekadar celah validasi input. Di bank sungguhan ini adalah penarikan tanpa otorisasi dari akun mana pun yang disebut sebagai tujuan. Test-nya meng-assert dua arah: status respons, dan perbandingan saldo lewat API sebelum dan sesudah, yang tidak bergantung pada apa yang kebetulan dirender halaman.',
   },
   evidence: [],
-  status: { en: 'Open - third-party application', id: 'Terbuka - aplikasi pihak ketiga' },
+  status: { en: 'Open (third-party application)', id: 'Terbuka (aplikasi pihak ketiga)' },
 };

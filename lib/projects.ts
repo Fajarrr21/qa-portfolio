@@ -7,6 +7,7 @@ import { bugHunting } from '@/content/projects/bug-hunting';
 import { parabank } from '@/content/projects/parabank';
 import { playwrightToolshop } from '@/content/projects/playwright-toolshop';
 import { jmeterQuickpizza } from '@/content/projects/jmeter-quickpizza';
+import { postmanQuickpizza } from '@/content/projects/postman-quickpizza';
 
 // Registrasi project. Menambah project baru = tambah satu file lalu daftarkan di sini.
 const ALL: Project[] = [
@@ -16,6 +17,7 @@ const ALL: Project[] = [
   goVsNode,
   playwrightToolshop,
   jmeterQuickpizza,
+  postmanQuickpizza,
   ecommerce,
   bugHunting,
 ];

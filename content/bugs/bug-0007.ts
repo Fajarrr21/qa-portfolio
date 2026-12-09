@@ -23,9 +23,9 @@ export const bug0007: Bug = {
   expected: { en: 'The message shows 2, as specified.', id: 'Pesan menampilkan angka 2, sesuai ketentuan.' },
   actual: { en: 'The message shows 1.', id: 'Pesan menampilkan angka 1.' },
   investigation: {
-    en: 'Every other finding in this review is about how something looks. This one is about what it says. A colour that is off is visibly wrong to anyone who checks; a number that is off looks perfectly fine and is believed. That is why it was rated more seriously than findings that are far more noticeable - in a real product, a message rendering the wrong figure is the class of defect that reaches a user as fact.',
-    id: 'Seluruh temuan lain di review ini soal bagaimana sesuatu terlihat. Yang ini soal apa yang dikatakannya. Warna yang meleset langsung kelihatan salah oleh siapa pun yang memeriksa; angka yang meleset terlihat baik-baik saja dan dipercaya. Karena itulah ia dinilai lebih berat daripada temuan yang jauh lebih mencolok - di produk sungguhan, pesan yang menampilkan angka keliru adalah kelas cacat yang sampai ke pengguna sebagai fakta.',
+    en: 'Every other finding in this review is about how something looks. This one is about what it says. A colour that is off is visibly wrong to anyone who checks, while a number that is off looks perfectly fine and is believed. That is why it was rated more seriously than findings that are far more noticeable. In a real product, a message rendering the wrong figure is the class of defect that reaches a user as fact.',
+    id: 'Seluruh temuan lain di review ini soal bagaimana sesuatu terlihat. Yang ini soal apa yang dikatakannya. Warna yang meleset langsung kelihatan salah oleh siapa pun yang memeriksa, sedangkan angka yang meleset terlihat baik-baik saja dan dipercaya. Karena itulah ia dinilai lebih berat daripada temuan yang jauh lebih mencolok. Di produk sungguhan, pesan yang menampilkan angka keliru adalah kelas cacat yang sampai ke pengguna sebagai fakta.',
   },
   evidence: [],
-  status: { en: 'Valid - reported to the developer', id: 'Valid - dilaporkan ke developer' },
+  status: { en: 'Valid, reported to the developer', id: 'Valid, dilaporkan ke developer' },
 };

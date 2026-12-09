@@ -90,7 +90,7 @@ const testPlan: Artifact = {
     { label: { en: 'Document version', id: 'Versi dokumen' }, value: 'v2.0' },
     {
       label: { en: 'Testing types', id: 'Tipe pengujian' },
-      value: 'Functional · Regression · UAT · Release',
+      value: 'Functional, Regression, UAT, Release',
     },
     {
       label: { en: 'Test window', id: 'Periode pengujian' },
@@ -109,26 +109,26 @@ const testPlan: Artifact = {
     {
       heading: { en: '2. Scope', id: '2. Ruang lingkup' },
       note: {
-        en: 'Modules in scope with priority - and an explicit out-of-scope list',
-        id: 'Modul yang diuji beserta prioritasnya - dan daftar yang eksplisit TIDAK diuji',
+        en: 'Modules in scope with priority, and an explicit out-of-scope list',
+        id: 'Modul yang diuji beserta prioritasnya, dan daftar yang eksplisit TIDAK diuji',
       },
     },
     {
-      heading: { en: '3. Strategy and approach', id: '3. Strategi & pendekatan' },
+      heading: { en: '3. Strategy and approach', id: '3. Strategi dan pendekatan' },
       note: {
         en: 'Test types with owner and timing, risk-based tiering, shift-left practices',
         id: 'Tipe pengujian beserta PIC dan waktunya, penjenjangan berbasis risiko, praktik shift-left',
       },
     },
     {
-      heading: { en: '4. Entry and exit criteria', id: '4. Entry & exit criteria' },
+      heading: { en: '4. Entry and exit criteria', id: '4. Entry dan exit criteria' },
       note: {
         en: 'What must be ready before testing starts, what must be true before release, and when testing is suspended',
         id: 'Apa yang harus siap sebelum pengujian dimulai, apa yang harus terpenuhi sebelum rilis, dan kapan pengujian dihentikan sementara',
       },
     },
     {
-      heading: { en: '5. Environment and tools', id: '5. Lingkungan & tools' },
+      heading: { en: '5. Environment and tools', id: '5. Lingkungan dan tools' },
       note: {
         en: 'Environments, device matrix, supporting hardware, tooling, and the test data that must exist first',
         id: 'Environment, matriks device, hardware pendukung, tooling, dan test data yang wajib tersedia lebih dulu',
@@ -137,8 +137,8 @@ const testPlan: Artifact = {
     {
       heading: { en: '6. Critical scenarios', id: '6. Skenario kritis' },
       note: {
-        en: 'Situations that actually happen in a canteen; skipping any one of them blocks the release',
-        id: 'Situasi yang benar-benar terjadi di kantin; melewatkan salah satunya = blocker rilis',
+        en: 'Situations that actually happen in a canteen. Skipping any one of them blocks the release',
+        id: 'Situasi yang benar-benar terjadi di kantin. Melewatkan salah satunya menjadi blocker rilis',
       },
     },
   ],
@@ -149,13 +149,13 @@ const testPlan: Artifact = {
         id: 'Usaha mengikuti risiko bisnis, bukan besarnya modul',
       },
       body: {
-        en: 'Modules are sorted into four tiers, and each tier gets a different depth of testing. Everything cannot be critical - saying so out loud is what makes the plan usable when time runs short.',
-        id: 'Modul dibagi ke empat tingkat, dan tiap tingkat mendapat kedalaman pengujian yang berbeda. Tidak semua bisa kritis - menyatakannya terang-terangan itulah yang membuat rencana ini tetap terpakai saat waktu mepet.',
+        en: 'Modules are sorted into four tiers, and each tier gets a different depth of testing. Everything cannot be critical. Saying so out loud is what makes the plan usable when time runs short.',
+        id: 'Modul dibagi ke empat tingkat, dan tiap tingkat mendapat kedalaman pengujian yang berbeda. Tidak semua bisa kritis. Menyatakannya terang-terangan itulah yang membuat rencana ini tetap terpakai saat waktu mepet.',
       },
       points: [
         {
           en: 'Tier 1 (transactions, balance, offline and sync): every test case, plus negative, edge, and concurrency cases',
-          id: 'Tier 1 (transaksi, saldo, offline & sync): seluruh test case, plus negative, edge, dan concurrency',
+          id: 'Tier 1 (transaksi, saldo, offline dan sync): seluruh test case, plus negative, edge, dan concurrency',
         },
         {
           en: 'Tier 2 (stock, sales reports, login, receipt printing): every test case plus the main negative cases',
@@ -177,8 +177,8 @@ const testPlan: Artifact = {
         id: 'Exit criteria berupa angka, bukan pendapat',
       },
       body: {
-        en: 'Release readiness is written so that it can be checked rather than argued about. The thresholds drop with the tier, which keeps them honest - demanding 100% everywhere would only guarantee the criteria get waived.',
-        id: 'Kesiapan rilis ditulis supaya bisa dicek, bukan diperdebatkan. Ambangnya menurun mengikuti tingkat risiko, dan justru itu yang membuatnya jujur - menuntut 100% di semua lini hanya akan membuat kriterianya diabaikan.',
+        en: 'Release readiness is written so that it can be checked rather than argued about. The thresholds drop with the tier, which keeps them honest. Demanding 100% everywhere would only guarantee the criteria get waived.',
+        id: 'Kesiapan rilis ditulis supaya bisa dicek, bukan diperdebatkan. Ambangnya menurun mengikuti tingkat risiko, dan justru itu yang membuatnya jujur. Menuntut 100% di semua lini hanya akan membuat kriterianya diabaikan.',
       },
       points: [
         {
@@ -191,8 +191,8 @@ const testPlan: Artifact = {
         },
         { en: 'At least 95% of Tier 3 (Medium) executed', id: 'Minimal 95% test case Tier 3 (Medium) dieksekusi' },
         {
-          en: 'Zero open Critical bugs; zero open High bugs in the transaction and sync modules',
-          id: 'Nol bug Critical terbuka; nol bug High terbuka di modul transaksi dan sync',
+          en: 'Zero open Critical bugs, and zero open High bugs in the transaction and sync modules',
+          id: 'Nol bug Critical terbuka, dan nol bug High terbuka di modul transaksi dan sync',
         },
         {
           en: 'Remaining open Medium bugs must have a workaround or be deferred with sign-off',
@@ -207,7 +207,7 @@ const testPlan: Artifact = {
       },
       body: {
         en: 'A suspend and resume section names the conditions under which testing pauses and what has to be true to restart. Without it, a QA whose environment is broken keeps producing results that mean nothing.',
-        id: 'Ada bagian suspend & resume yang menyebutkan kondisi kapan pengujian dihentikan dan apa yang harus terpenuhi untuk melanjutkan. Tanpa itu, QA yang lingkungannya rusak akan terus menghasilkan temuan yang tidak berarti apa-apa.',
+        id: 'Ada bagian suspend dan resume yang menyebutkan kondisi kapan pengujian dihentikan dan apa yang harus terpenuhi untuk melanjutkan. Tanpa itu, QA yang lingkungannya rusak akan terus menghasilkan temuan yang tidak berarti apa-apa.',
       },
       points: [
         {
@@ -235,8 +235,8 @@ const testPlan: Artifact = {
           id: 'Kartu di-scan cepat berkali-kali tidak boleh menyebabkan double-debit',
         },
         {
-          en: 'Connection dropping mid-verification must have defined behaviour - retry or queue, never silence',
-          id: 'Koneksi putus saat verifikasi harus punya perilaku yang jelas - retry atau queue, bukan diam',
+          en: 'Connection dropping mid-verification must have defined behaviour: retry or queue, never silence',
+          id: 'Koneksi putus saat verifikasi harus punya perilaku yang jelas: retry atau queue, bukan diam',
         },
         {
           en: 'Cancelling before confirmation must leave the balance untouched',
@@ -265,8 +265,8 @@ const testCase: Artifact = {
     id: 'Delapan skenario yang dipecah menjadi dua puluh lima kasus uji yang tertelusur',
   },
   provenance: {
-    en: 'Written against the OrangeHRM demo application - the same target as the automation case study.',
-    id: 'Disusun untuk aplikasi demo OrangeHRM - target yang sama dengan case study automation.',
+    en: 'Written against the OrangeHRM demo application, the same target as the automation case study.',
+    id: 'Disusun untuk aplikasi demo OrangeHRM, target yang sama dengan case study automation.',
   },
   context: [
     {
@@ -310,24 +310,24 @@ const testCase: Artifact = {
       },
       points: [
         {
-          en: 'TS-LOGIN001 - user can reach the login page and it renders correctly',
-          id: 'TS-LOGIN001 - pengguna dapat mengakses halaman login dan halamannya tampil benar',
+          en: 'TS-LOGIN001: user can reach the login page and it renders correctly',
+          id: 'TS-LOGIN001: pengguna dapat mengakses halaman login dan halamannya tampil benar',
         },
         {
-          en: 'TS-LOGIN002 - every UI element on the page: fields, placeholder, layout, hidden password',
-          id: 'TS-LOGIN002 - seluruh elemen UI di halaman: field, placeholder, layout, hide password',
+          en: 'TS-LOGIN002: every UI element on the page: fields, placeholder, layout, hidden password',
+          id: 'TS-LOGIN002: seluruh elemen UI di halaman: field, placeholder, layout, hide password',
         },
         {
-          en: 'TS-LOGIN004 - the system rejects invalid credentials',
-          id: 'TS-LOGIN004 - sistem menolak kredensial yang tidak valid',
+          en: 'TS-LOGIN004: the system rejects invalid credentials',
+          id: 'TS-LOGIN004: sistem menolak kredensial yang tidak valid',
         },
         {
-          en: 'TS-LOGIN006 - the login button behaves, including preventing duplicate requests',
-          id: 'TS-LOGIN006 - tombol login berfungsi, termasuk mencegah duplicate request',
+          en: 'TS-LOGIN006: the login button behaves, including preventing duplicate requests',
+          id: 'TS-LOGIN006: tombol login berfungsi, termasuk mencegah duplicate request',
         },
         {
-          en: 'TS-LOGIN008 - the page stays consistent across screen sizes',
-          id: 'TS-LOGIN008 - halaman tampil konsisten di berbagai ukuran layar',
+          en: 'TS-LOGIN008: the page stays consistent across screen sizes',
+          id: 'TS-LOGIN008: halaman tampil konsisten di berbagai ukuran layar',
         },
       ],
     },
@@ -337,8 +337,8 @@ const testCase: Artifact = {
         id: 'Priority ditetapkan per kasus, bukan per fitur',
       },
       body: {
-        en: 'One Critical, nine High, eleven Medium, four Low - all within a single login module. Logging in with valid credentials is Critical; the placeholder text is Low. Rating everything the same would make the column decorative.',
-        id: 'Satu Critical, sembilan High, sebelas Medium, empat Low - semuanya di dalam satu modul login. Login dengan kredensial valid itu Critical; teks placeholder itu Low. Menyamakan semuanya hanya membuat kolom itu jadi hiasan.',
+        en: 'One Critical, nine High, eleven Medium, four Low, all within a single login module. Logging in with valid credentials is Critical, while the placeholder text is Low. Rating everything the same would make the column decorative.',
+        id: 'Satu Critical, sembilan High, sebelas Medium, empat Low, semuanya di dalam satu modul login. Login dengan kredensial valid itu Critical, sedangkan teks placeholder itu Low. Menyamakan semuanya hanya membuat kolom itu jadi hiasan.',
       },
     },
   ],
@@ -381,7 +381,7 @@ const testCase: Artifact = {
           label: { en: 'Steps', id: 'Test Steps' },
           value: {
             en: '1. Open the login page  2. Enter a valid username and password  3. Click the login button',
-            id: '1. Akses halaman login  2. Input data username & password valid  3. Klik button login',
+            id: '1. Akses halaman login  2. Input data username dan password valid  3. Klik button login',
           },
         },
         {
@@ -419,7 +419,7 @@ const testCase: Artifact = {
           label: { en: 'Expected result', id: 'Expected Result' },
           value: {
             en: 'The password can be revealed and hidden again',
-            id: 'Password bisa ditampilkan & disembunyikan',
+            id: 'Password bisa ditampilkan dan disembunyikan',
           },
         },
         {
@@ -463,11 +463,11 @@ const bugReport: Artifact = {
     { label: { en: 'Columns', id: 'Kolom' }, value: '16' },
     {
       label: { en: 'Severity', id: 'Severity' },
-      value: { en: '12 Minor · 9 Medium · 1 Major', id: '12 Minor · 9 Medium · 1 Major' },
+      value: { en: '12 Minor, 9 Medium, 1 Major', id: '12 Minor, 9 Medium, 1 Major' },
     },
     {
       label: { en: 'Priority', id: 'Priority' },
-      value: { en: '9 High · 11 Medium · 2 Low', id: '9 High · 11 Medium · 2 Low' },
+      value: { en: '9 High, 11 Medium, 2 Low', id: '9 High, 11 Medium, 2 Low' },
     },
   ],
   columns: [
@@ -495,8 +495,8 @@ const bugReport: Artifact = {
         id: 'Severity dan priority adalah kolom terpisah, dan keduanya memang berbeda',
       },
       body: {
-        en: 'Severity describes how broken the thing is; priority describes how soon it should be dealt with. They are not the same question, and the split shows in the data: findings rated only Medium severity carry High priority because they are visible on the first screen a user sees. Collapsing the two into one column is the most common flaw in a junior bug report.',
-        id: 'Severity menjelaskan seberapa rusak sesuatunya; priority menjelaskan seberapa cepat ia harus ditangani. Itu dua pertanyaan berbeda, dan pemisahannya terlihat di datanya: temuan yang severity-nya cuma Medium diberi priority High karena terlihat di layar pertama yang dibuka pengguna. Menggabungkan keduanya jadi satu kolom adalah cacat paling umum di laporan bug junior.',
+        en: 'Severity describes how broken the thing is, and priority describes how soon it should be dealt with. They are not the same question, and the split shows in the data: findings rated only Medium severity carry High priority because they are visible on the first screen a user sees. Collapsing the two into one column is the most common flaw in a junior bug report.',
+        id: 'Severity menjelaskan seberapa rusak sesuatunya, sedangkan priority menjelaskan seberapa cepat ia harus ditangani. Itu dua pertanyaan berbeda, dan pemisahannya terlihat di datanya: temuan yang severity-nya cuma Medium diberi priority High karena terlihat di layar pertama yang dibuka pengguna. Menggabungkan keduanya jadi satu kolom adalah cacat paling umum di laporan bug junior.',
       },
     },
     {
@@ -506,7 +506,7 @@ const bugReport: Artifact = {
       },
       body: {
         en: 'The scale is written "1 Minor", "2 Medium", "3 Major" rather than as bare words. A small thing, but it means a spreadsheet sorts by seriousness instead of alphabetically, which is what you want when the list is long and someone needs to triage it quickly.',
-        id: 'Skalanya ditulis "1 Minor", "2 Medium", "3 Major", bukan kata telanjang. Hal kecil, tapi artinya spreadsheet mengurutkan berdasarkan keseriusan, bukan berdasarkan abjad - dan itulah yang dibutuhkan saat daftarnya panjang dan seseorang harus men-triase cepat.',
+        id: 'Skalanya ditulis "1 Minor", "2 Medium", "3 Major", bukan kata telanjang. Hal kecil, tapi artinya spreadsheet mengurutkan berdasarkan keseriusan, bukan berdasarkan abjad. Itulah yang dibutuhkan saat daftarnya panjang dan seseorang harus men-triase cepat.',
       },
     },
     {
@@ -516,7 +516,7 @@ const bugReport: Artifact = {
       },
       body: {
         en: 'Most entries are spacing, colour, and border radius. One is not: a clock reading past the 24-hour range is invalid data displayed as if it were fine, which is a different class of problem from an avatar being slightly oval. Separating those two is the judgement the report is actually demonstrating.',
-        id: 'Sebagian besar entri soal spacing, warna, dan border radius. Satu tidak: jam yang menunjukkan angka melewati batas 24 jam adalah data tidak valid yang ditampilkan seolah baik-baik saja - kelas masalah yang berbeda dari avatar yang sedikit lonjong. Memisahkan keduanya itulah penilaian yang sebenarnya sedang ditunjukkan laporan ini.',
+        id: 'Sebagian besar entri soal spacing, warna, dan border radius. Satu tidak: jam yang menunjukkan angka melewati batas 24 jam adalah data tidak valid yang ditampilkan seolah baik-baik saja. Itu kelas masalah yang berbeda dari avatar yang sedikit lonjong. Memisahkan keduanya itulah penilaian yang sebenarnya sedang ditunjukkan laporan ini.',
       },
     },
   ],

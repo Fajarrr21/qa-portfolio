@@ -16,7 +16,7 @@ import type { Project } from '@/lib/types';
 
 export const cardsSchoolV3: Project = {
   slug: 'cards-school-v3',
-  title: 'CARDS School V3 - QA & Test Automation',
+  title: 'CARDS School V3: QA and Test Automation',
   subtitle: {
     en: 'Professional QA on a school-management platform',
     id: 'QA profesional di platform manajemen sekolah',
@@ -33,7 +33,7 @@ export const cardsSchoolV3: Project = {
     'cy.intercept',
     'cy.session',
     'Mochawesome',
-    'Jira & Zephyr',
+    'Jira/Zephyr',
   ],
   metrics: [
     {
@@ -62,8 +62,8 @@ export const cardsSchoolV3: Project = {
       id: 'Pekerjaan automation-nya terbagi dua. Saya merancang kerangkanya dan menulis seluruh Page Object, lalu memimpin tim intern QA yang menghasilkan ~847 test case di 64 file spec, sekaligus mereview dan memperbaiki spec yang mereka tulis. Sementara 86 test case pada dashboard web Cazh POS sepenuhnya pekerjaan saya sendiri. Membuat tim intern yang besar menghasilkan suite yang tetap konsisten itu persoalan yang berbeda dari menulis semua test sendirian, dan konvensi-konvensi di bawah inilah yang membuatnya mungkin.',
     },
     {
-      en: 'To respect confidentiality, this case study contains no internal URLs, credentials, user data, or code from the company repository. The code below is illustrative - rewritten generically to show the patterns I use, not production source.',
-      id: 'Demi menjaga kerahasiaan, studi kasus ini tidak memuat URL internal, kredensial, data pengguna, maupun kode dari repo perusahaan. Kode di bawah bersifat ilustratif - ditulis ulang secara generik untuk menunjukkan pola yang saya pakai, bukan sumber production.',
+      en: 'To respect confidentiality, this case study contains no internal URLs, credentials, user data, or code from the company repository. The code below is illustrative: rewritten generically to show the patterns I use, not production source.',
+      id: 'Demi menjaga kerahasiaan, studi kasus ini tidak memuat URL internal, kredensial, data pengguna, maupun kode dari repo perusahaan. Kode di bawah bersifat ilustratif: ditulis ulang secara generik untuk menunjukkan pola yang saya pakai, bukan sumber production.',
     },
   ],
   objective: {
@@ -73,8 +73,8 @@ export const cardsSchoolV3: Project = {
   scope: [
     {
       module: {
-        en: 'CARDS School V3 - automation (847+ cases, 64 specs)',
-        id: 'CARDS School V3 - automation (847+ case, 64 spec)',
+        en: 'CARDS School V3 automation (847+ cases, 64 specs)',
+        id: 'CARDS School V3 automation (847+ case, 64 spec)',
       },
       scenarios: [
         { en: 'Onboarding and authentication', id: 'Onboarding dan autentikasi' },
@@ -86,8 +86,8 @@ export const cardsSchoolV3: Project = {
     },
     {
       module: {
-        en: 'Cazh POS web dashboard - CPA V2 (86 cases)',
-        id: 'Dashboard web Cazh POS - CPA V2 (86 case)',
+        en: 'Cazh POS web dashboard, CPA V2 (86 cases)',
+        id: 'Dashboard web Cazh POS, CPA V2 (86 case)',
       },
       scenarios: ['Login', 'Dashboard', 'Employee'],
     },
@@ -98,13 +98,13 @@ export const cardsSchoolV3: Project = {
       },
       scenarios: [
         {
-          en: 'Finance: student admissions, invoices, arrears, donations, savings, balance top-up & withdrawal',
-          id: 'Keuangan: penerimaan siswa baru, tagihan, tunggakan, donasi, tabungan, top-up & penarikan saldo',
+          en: 'Finance: student admissions, invoices, arrears, donations, savings, balance top-up and withdrawal',
+          id: 'Keuangan: penerimaan siswa baru, tagihan, tunggakan, donasi, tabungan, top-up dan penarikan saldo',
         },
         { en: 'Attendance module', id: 'Modul presensi' },
         {
-          en: 'Regression, UI, exploratory, and responsive testing on web, mobile & POS',
-          id: 'Regression, UI, exploratory, dan responsive testing di web, mobile & POS',
+          en: 'Regression, UI, exploratory, and responsive testing on web, mobile, and POS',
+          id: 'Regression, UI, exploratory, dan responsive testing di web, mobile, dan POS',
         },
         {
           en: 'UAT scenarios prepared and executed before release',
@@ -142,8 +142,8 @@ export const cardsSchoolV3: Project = {
     // Angka dari dokumen UAT internal. SENGAJA tanpa nama modul, nama orang,
     // dan URL environment - lihat aturan kerahasiaan di atas.
     {
-      en: 'For the major release UAT I wrote the test case document myself - 6,452 cases across twenty modules - and then ran it as a coordinated pass with thirty testers rather than executing it alone.',
-      id: 'Untuk UAT rilis mayor, dokumen test case-nya saya susun sendiri - 6.452 kasus uji di dua puluh modul - lalu dijalankan sebagai pengujian terkoordinasi bersama tiga puluh tester, bukan dieksekusi sendirian.',
+      en: 'For the major release UAT I wrote the test case document myself (6,452 cases across twenty modules) and then ran it as a coordinated pass with thirty testers rather than executing it alone.',
+      id: 'Untuk UAT rilis mayor, dokumen test case-nya saya susun sendiri (6.452 kasus uji di dua puluh modul), lalu dijalankan sebagai pengujian terkoordinasi bersama tiga puluh tester, bukan dieksekusi sendirian.',
     },
     {
       en: 'Tracking it needed more than pass and fail. Each case carries one of eight states, and the two that matter most are the ones a simpler scheme would hide: Blocked, for a case that cannot be judged yet, and Merged, for a fix that exists but has not been deployed. Without them, both look like failures and the same case gets re-tested for no reason.',
@@ -154,8 +154,8 @@ export const cardsSchoolV3: Project = {
       id: 'Cakupannya terangkum otomatis dari dua puluh sheet modul, sehingga kemajuannya dibaca, bukan direkap manual. Di sampingnya ada sheet pembagian tugas, log pertanyaan supaya tester punya satu tempat bertanya alih-alih tiga puluh percakapan terpencar, serta daftar terpisah untuk kasus blocked dan invalid.',
     },
     {
-      en: 'The pass closed at zero untested. 282 cases - 4.4% - were marked invalid: my own test cases that turned out not to apply or to have been written against behaviour that had since changed. Recording them as invalid rather than quietly deleting them keeps the coverage figure honest.',
-      id: 'Pengujiannya ditutup dengan nol kasus yang belum diuji. 282 kasus - 4,4% - ditandai invalid: test case buatan saya sendiri yang ternyata tidak berlaku atau ditulis untuk perilaku yang sudah berubah. Mencatatnya sebagai invalid alih-alih menghapusnya diam-diam membuat angka cakupannya tetap jujur.',
+      en: 'The pass closed at zero untested. 282 cases (4.4%) were marked invalid: my own test cases that turned out not to apply or to have been written against behaviour that had since changed. Recording them as invalid rather than quietly deleting them keeps the coverage figure honest.',
+      id: 'Pengujiannya ditutup dengan nol kasus yang belum diuji. 282 kasus (4,4%) ditandai invalid: test case buatan saya sendiri yang ternyata tidak berlaku atau ditulis untuk perilaku yang sudah berubah. Mencatatnya sebagai invalid alih-alih menghapusnya diam-diam membuat angka cakupannya tetap jujur.',
     },
     {
       en: 'On the POS product\'s UAT the split with a senior QA was by device class: I took the Android phone pass, they took the Android tablet.',
@@ -177,7 +177,7 @@ export const cardsSchoolV3: Project = {
     },
     {
       label: { en: 'Mochawesome report', id: 'Laporan Mochawesome' },
-      note: { en: 'configured; local runs', id: 'dikonfigurasi; dijalankan lokal' },
+      note: { en: 'configured, local runs', id: 'dikonfigurasi, dijalankan lokal' },
     },
   ],
   snippets: [
@@ -208,8 +208,8 @@ export const cardsSchoolV3: Project = {
     {
       illustrative: true,
       caption: {
-        en: 'cy.session logs in once; the test name carries its test case ID for traceability.',
-        id: 'cy.session login sekali; nama test membawa test case ID-nya untuk ketertelusuran.',
+        en: 'cy.session logs in once, and the test name carries its test case ID for traceability.',
+        id: 'cy.session login sekali, dan nama test membawa test case ID-nya untuk ketertelusuran.',
       },
       lang: 'js',
       code: `beforeEach(() => {
@@ -257,12 +257,12 @@ cy.fixture('subjects').then((rows) => {
         id: 'Impor massal yang terlihat berhasil',
       },
       body: {
-        en: 'The save button entered its loading state and gave no error, but the data never persisted - the request had failed on the server. Nothing on screen said so. A tester following the happy path and trusting the UI would have marked it passed.',
-        id: 'Tombol simpan masuk ke keadaan loading dan tidak menampilkan error apa pun, tetapi datanya tidak pernah tersimpan - request-nya gagal di server. Tidak ada yang memberitahukannya di layar. Penguji yang mengikuti happy path dan percaya pada UI akan menandainya lulus.',
+        en: 'The save button entered its loading state and gave no error, but the data never persisted: the request had failed on the server. Nothing on screen said so. A tester following the happy path and trusting the UI would have marked it passed.',
+        id: 'Tombol simpan masuk ke keadaan loading dan tidak menampilkan error apa pun, tetapi datanya tidak pernah tersimpan karena request-nya gagal di server. Tidak ada yang memberitahukannya di layar. Penguji yang mengikuti happy path dan percaya pada UI akan menandainya lulus.',
       },
       impact: {
-        en: 'Without bulk import, each record has to be entered one at a time. On a product where a single customer onboards hundreds of records, that is the difference between minutes and hours - and the kind of first impression that costs a partner relationship rather than a support ticket.',
-        id: 'Tanpa impor massal, setiap data harus dimasukkan satu per satu. Pada produk yang satu pelanggannya memasukkan ratusan data, itu perbedaan antara hitungan menit dan hitungan jam - dan kesan pertama yang harganya bukan satu tiket support, melainkan hubungan dengan partner.',
+        en: 'Without bulk import, each record has to be entered one at a time. On a product where a single customer onboards hundreds of records, that is the difference between minutes and hours, and the kind of first impression that costs a partner relationship rather than a support ticket.',
+        id: 'Tanpa impor massal, setiap data harus dimasukkan satu per satu. Pada produk yang satu pelanggannya memasukkan ratusan data, itu perbedaan antara hitungan menit dan hitungan jam, dan kesan pertama yang harganya bukan satu tiket support, melainkan hubungan dengan partner.',
       },
     },
     {
@@ -275,8 +275,8 @@ cy.fixture('subjects').then((rows) => {
         id: 'Yang sebelumnya sekali simpan menjadi dua langkah berurutan, dan menyimpan di langkah pertama memindahkan pengguna ke halaman yang menampilkan datanya seolah sudah lengkap padahal langkah kedua belum pernah diisi. Untuk sampai ke langkah kedua, pengguna harus mengedit dari halaman riwayat itu atau kembali ke awal.',
       },
       impact: {
-        en: 'Existing users would run it from muscle memory built on the previous version and believe they had finished. The cost here is not a defect report - it is retraining every existing user, and the work that lands on whoever does the training.',
-        id: 'Pengguna lama akan menjalankannya dengan kebiasaan dari versi sebelumnya dan mengira sudah selesai. Ongkosnya di sini bukan laporan cacat - melainkan melatih ulang seluruh pengguna lama, dan beban kerja yang jatuh ke siapa pun yang menangani pelatihan.',
+        en: 'Existing users would run it from muscle memory built on the previous version and believe they had finished. The cost here is not a defect report. It is retraining every existing user, and the work that lands on whoever does the training.',
+        id: 'Pengguna lama akan menjalankannya dengan kebiasaan dari versi sebelumnya dan mengira sudah selesai. Ongkosnya di sini bukan laporan cacat, melainkan melatih ulang seluruh pengguna lama, dan beban kerja yang jatuh ke siapa pun yang menangani pelatihan.',
       },
     },
   ],
@@ -301,7 +301,7 @@ cy.fixture('subjects').then((rows) => {
     },
     {
       value: '141',
-      label: { en: 'Defects logged and tracked', id: 'Defect dicatat & dilacak' },
+      label: { en: 'Defects logged and tracked', id: 'Defect dicatat dan dilacak' },
       note: {
         en: '77 closed; 3 Critical, 21 Major',
         id: '77 selesai; 3 Critical, 21 Major',

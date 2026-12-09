@@ -34,7 +34,7 @@ export interface CodeSnippet {
   caption: Text;
   lang: string;
   code: string;
-  /** true => tampilkan label "Illustrative example - not production code". */
+  /** true => tampilkan label "Illustrative example, not production code". */
   illustrative?: boolean;
 }
 

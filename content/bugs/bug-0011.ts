@@ -31,5 +31,5 @@ export const bug0011: Bug = {
     id: 'Dipisahkan dari temuan bingkai yang tidak konsisten walaupun keduanya menyangkut area layar yang sama, karena perbaikannya berbeda: yang satu ukuran yang tidak cocok, yang lain posisi yang berubah-ubah. Satu entri yang menggabungkan keduanya akan membuat developer menebak mana dari dua hal itu yang harus diubah.',
   },
   evidence: [],
-  status: { en: 'Valid - reported to the developer', id: 'Valid - dilaporkan ke developer' },
+  status: { en: 'Valid, reported to the developer', id: 'Valid, dilaporkan ke developer' },
 };

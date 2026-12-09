@@ -27,9 +27,9 @@ export const bug0009: Bug = {
     id: 'Bubble pengirim kuning, bubble penerima hijau.',
   },
   investigation: {
-    en: 'Rated above the other colour findings because of what this particular colour carries. In a chat, the bubble colour is how a reader tells their own messages from the other person\'s - it is not decoration, it is the only signal doing that job. Getting it wrong is closer to mislabelling than to mismatching a shade, and the fact that both sides changed suggests the two styles were swapped rather than one being off.',
-    id: 'Dinilai lebih berat daripada temuan warna lainnya karena apa yang dibawa warna ini. Di aplikasi chat, warna bubble adalah cara pembaca membedakan pesannya sendiri dari pesan lawan bicara - itu bukan hiasan, itu satu-satunya penanda yang mengerjakan tugas tersebut. Salah di situ lebih dekat ke salah melabeli daripada ke salah rona, dan berubahnya kedua sisi sekaligus menunjukkan kedua style tertukar, bukan satu yang meleset.',
+    en: 'Rated above the other colour findings because of what this particular colour carries. In a chat, the bubble colour is how a reader tells their own messages from the other person\'s. It is not decoration but the only signal doing that job. Getting it wrong is closer to mislabelling than to mismatching a shade, and the fact that both sides changed suggests the two styles were swapped rather than one being off.',
+    id: 'Dinilai lebih berat daripada temuan warna lainnya karena apa yang dibawa warna ini. Di aplikasi chat, warna bubble adalah cara pembaca membedakan pesannya sendiri dari pesan lawan bicara. Itu bukan hiasan, melainkan satu-satunya penanda yang mengerjakan tugas tersebut. Salah di situ lebih dekat ke salah melabeli daripada ke salah rona, dan berubahnya kedua sisi sekaligus menunjukkan kedua style tertukar, bukan satu yang meleset.',
   },
   evidence: [],
-  status: { en: 'Valid - reported to the developer', id: 'Valid - dilaporkan ke developer' },
+  status: { en: 'Valid, reported to the developer', id: 'Valid, dilaporkan ke developer' },
 };

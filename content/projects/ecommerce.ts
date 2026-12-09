@@ -17,7 +17,7 @@ export const ecommerce: Project = {
   label: 'Personal project',
   tags: ['Automation', 'API'],
   featured: false,
-  order: 7,
+  order: 8,
   techStack: [
     'Cypress',
     'JavaScript',
@@ -39,8 +39,8 @@ export const ecommerce: Project = {
   // REVIEW(fajar): overview disusun dari isi repo.
   overview: [
     {
-      en: 'A Cypress suite that covers a full e-commerce shopping journey on the Automation Exercise demo site - from register and login through products, cart, and checkout - alongside an API layer.',
-      id: 'Suite Cypress yang menutup perjalanan belanja e-commerce secara utuh di situs demo Automation Exercise - mulai dari register dan login, lalu produk, keranjang, sampai checkout - berikut lapisan API-nya.',
+      en: 'A Cypress suite that covers a full e-commerce shopping journey on the Automation Exercise demo site (register and login, then products, cart, and checkout), alongside an API layer.',
+      id: 'Suite Cypress yang menutup perjalanan belanja e-commerce secara utuh di situs demo Automation Exercise (mulai dari register dan login, lalu produk, keranjang, sampai checkout), berikut lapisan API-nya.',
     },
     {
       en: 'API testing is split across two targets: Restful Booker as a stable CRUD-with-auth target, and the Automation Exercise API for status-code and negative checks. UI flows use the Page Object Model.',
@@ -53,7 +53,7 @@ export const ecommerce: Project = {
   },
   scope: [
     {
-      module: { en: 'Login & Register', id: 'Login & Register' },
+      module: { en: 'Login and Register', id: 'Login dan Register' },
       scenarios: [
         {
           en: 'Reject login with wrong credentials and with an empty email',
@@ -95,11 +95,11 @@ export const ecommerce: Project = {
       ],
     },
     {
-      module: { en: 'Cart & Checkout', id: 'Keranjang & Checkout' },
+      module: { en: 'Cart and Checkout', id: 'Keranjang dan Checkout' },
       scenarios: [
         {
-          en: 'Add one and multiple products; verify the displayed price',
-          id: 'Menambah satu dan beberapa produk; memverifikasi harga yang tampil',
+          en: 'Add one and multiple products, then verify the displayed price',
+          id: 'Menambah satu dan beberapa produk, lalu memverifikasi harga yang tampil',
         },
         {
           en: 'Remove a product, and remove one of several leaving the rest correct',
@@ -110,13 +110,13 @@ export const ecommerce: Project = {
           id: 'Checkout end-to-end: keranjang → alamat → pembayaran → pesanan dibuat',
         },
         {
-          en: 'Guests cannot check out - the Register/Login modal appears',
-          id: 'Tamu tidak bisa checkout - modal Register/Login muncul',
+          en: 'Guests cannot check out: the Register/Login modal appears',
+          id: 'Tamu tidak bisa checkout: modal Register/Login muncul',
         },
       ],
     },
     {
-      module: { en: 'Contact & Video Tutorials', id: 'Contact & Video Tutorials' },
+      module: { en: 'Contact and Video Tutorials', id: 'Contact dan Video Tutorials' },
       scenarios: [
         {
           en: 'Submit the Contact Us form with a file upload',
@@ -134,8 +134,8 @@ export const ecommerce: Project = {
     },
     {
       module: {
-        en: 'API - Restful Booker (CRUD + auth)',
-        id: 'API - Restful Booker (CRUD + auth)',
+        en: 'API: Restful Booker (CRUD + auth)',
+        id: 'API: Restful Booker (CRUD + auth)',
       },
       scenarios: [
         { en: 'POST /auth returns a token', id: 'POST /auth mengembalikan token' },
@@ -154,7 +154,7 @@ export const ecommerce: Project = {
       ],
     },
     {
-      module: { en: 'API - Automation Exercise', id: 'API - Automation Exercise' },
+      module: { en: 'API: Automation Exercise', id: 'API: Automation Exercise' },
       scenarios: [
         {
           en: 'Negative verifyLogin: 404 unknown user, 400 missing email, 405 wrong method',
@@ -186,8 +186,8 @@ export const ecommerce: Project = {
       id: 'CRUD berurutan mengoper token auth dan booking id antar test.',
     },
     {
-      en: 'Dynamic test data - timestamped names and computed dates - avoids collisions.',
-      id: 'Data test dinamis - nama bertimestamp dan tanggal yang dihitung - menghindari tabrakan data.',
+      en: 'Dynamic test data (timestamped names and computed dates) avoids collisions.',
+      id: 'Data test dinamis (nama bertimestamp dan tanggal yang dihitung) menghindari tabrakan data.',
     },
     {
       en: 'File upload and required-field validation on the Contact form.',

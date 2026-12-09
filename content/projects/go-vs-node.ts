@@ -11,8 +11,8 @@ export const goVsNode: Project = {
   slug: 'go-vs-node',
   title: 'Go vs Node.js Load-Testing Benchmark',
   subtitle: {
-    en: 'A controlled k6 throughput & latency study',
-    id: 'Studi throughput & latency terkontrol dengan k6',
+    en: 'A controlled k6 throughput and latency study',
+    id: 'Studi throughput dan latency terkontrol dengan k6',
   },
   label: 'Personal project',
   tags: ['Performance'],
@@ -38,16 +38,16 @@ export const goVsNode: Project = {
   // REVIEW(fajar): overview disusun dari benchmark report.
   overview: [
     {
-      en: 'A controlled benchmark comparing a Go and a Node.js backend behind identical endpoints, database, and cache. The goal is not to crown a winner but to see how the performance gap shifts as load increases fivefold.',
-      id: 'Benchmark terkontrol yang membandingkan backend Go dan Node.js di balik endpoint, database, dan cache yang identik. Tujuannya bukan mencari pemenang, melainkan melihat bagaimana selisih performanya bergeser saat beban naik lima kali lipat.',
+      en: 'A controlled benchmark comparing a Go and a Node.js backend behind identical endpoints, database, and cache. The goal is to see how the performance gap shifts as load increases fivefold.',
+      id: 'Benchmark terkontrol yang membandingkan backend Go dan Node.js di balik endpoint, database, dan cache yang identik. Tujuannya melihat bagaimana selisih performanya bergeser saat beban naik lima kali lipat.',
     },
     {
-      en: 'Both stacks are driven at two concurrency levels - 20 and 100 virtual users - against four endpoints chosen to isolate CPU, database, and cache behaviour. Across every endpoint and both load levels, Go leads on throughput by 1.19× to 1.65×, and the ordering never reverses.',
-      id: 'Kedua stack dibebani pada dua tingkat konkurensi - 20 dan 100 virtual user - terhadap empat endpoint yang dipilih untuk mengisolasi perilaku CPU, database, dan cache. Di seluruh endpoint dan kedua tingkat beban, Go unggul pada throughput sebesar 1,19× sampai 1,65×, dan urutannya tidak pernah berbalik.',
+      en: 'Both stacks are driven at two concurrency levels (20 and 100 virtual users) against four endpoints chosen to isolate CPU, database, and cache behaviour. Across every endpoint and both load levels, Go leads on throughput by 1.19× to 1.65×, and the ordering never reverses.',
+      id: 'Kedua stack dibebani pada dua tingkat konkurensi (20 dan 100 virtual user) terhadap empat endpoint yang dipilih untuk mengisolasi perilaku CPU, database, dan cache. Di seluruh endpoint dan kedua tingkat beban, Go unggul pada throughput sebesar 1,19× sampai 1,65×, dan urutannya tidak pernah berbalik.',
     },
     {
-      en: 'I ran this in July 2026, the same month I took the k6 load-testing class at BuildWithAngga - the benchmark is where that material got applied to a real question rather than a course exercise.',
-      id: 'Benchmark ini saya jalankan pada Juli 2026, bulan yang sama dengan kelas load testing k6 di BuildWithAngga - di sinilah materinya saya pakai untuk menjawab pertanyaan nyata, bukan sekadar latihan kelas.',
+      en: 'I ran this in July 2026, the same month I took the k6 load-testing class at BuildWithAngga. The benchmark is where that material got applied to a real question rather than a course exercise.',
+      id: 'Benchmark ini saya jalankan pada Juli 2026, bulan yang sama dengan kelas load testing k6 di BuildWithAngga. Di sinilah materinya saya pakai untuk menjawab pertanyaan nyata, bukan sekadar latihan kelas.',
     },
   ],
   objective: {
@@ -60,16 +60,16 @@ export const goVsNode: Project = {
       id: '4 endpoint × 2 stack × 2 tingkat beban = 16 eksekusi.',
     },
     {
-      en: 'A single, shared PostgreSQL 16 (10,000 rows) and Redis 7 - one instance used by both stacks, so neither gets a more favourable environment.',
-      id: 'Satu PostgreSQL 16 (10.000 baris) dan Redis 7 yang dipakai bersama - satu instance untuk kedua stack, supaya tidak ada yang dapat lingkungan lebih menguntungkan.',
+      en: 'A single, shared PostgreSQL 16 (10,000 rows) and Redis 7, one instance used by both stacks, so neither gets a more favourable environment.',
+      id: 'Satu PostgreSQL 16 (10.000 baris) dan Redis 7 yang dipakai bersama, satu instance untuk kedua stack, supaya tidak ada yang dapat lingkungan lebih menguntungkan.',
     },
     {
-      en: 'Identical SQL (character for character), LIMIT 100, DB pool 25, Redis pool 25, and the same cache key & TTL on both sides.',
-      id: 'SQL yang identik (sama persis karakter demi karakter), LIMIT 100, DB pool 25, Redis pool 25, serta cache key & TTL yang sama di kedua sisi.',
+      en: 'Identical SQL (character for character), LIMIT 100, DB pool 25, Redis pool 25, and the same cache key and TTL on both sides.',
+      id: 'SQL yang identik (sama persis karakter demi karakter), LIMIT 100, DB pool 25, Redis pool 25, serta cache key dan TTL yang sama di kedua sisi.',
     },
     {
-      en: 'The same k6 script runs every combination; the load level is set through an environment variable, never by editing the file.',
-      id: 'Script k6 yang sama menjalankan semua kombinasi; tingkat beban diatur lewat environment variable, bukan dengan mengubah isi file.',
+      en: 'The same k6 script runs every combination. The load level is set through an environment variable, never by editing the file.',
+      id: 'Script k6 yang sama menjalankan semua kombinasi. Tingkat beban diatur lewat environment variable, bukan dengan mengubah isi file.',
     },
     {
       en: 'constant-vus executor, 30 seconds per run, with thresholds p95 < 500 ms, http_req_failed < 1%, and checks > 99%.',
@@ -77,28 +77,28 @@ export const goVsNode: Project = {
     },
   ],
   measurementIntegrity: {
-    en: 'At 100 VU, Node unexpectedly recorded a lower p95 latency than Go on both database endpoints. Before treating that as a result, I checked where the time was spent: on /products the off-server portion of the request (p95 total minus server-side waiting) was ~34 ms for Go against ~1.27 ms for Node - nearly 27×. A 27% difference in transferred data (258 MB vs 203 MB) cannot explain a 27× difference in time, which points to the load generator rather than the application. Because k6 and both apps shared a single 8 GB laptop, that finding was withheld until it can be re-run with the load generator on a separate machine.',
-    id: 'Pada 100 VU, Node secara tidak terduga mencatat p95 latency lebih rendah daripada Go di kedua endpoint database. Sebelum menganggapnya sebagai hasil, saya memeriksa ke mana waktunya habis: pada /products, bagian request di luar server (p95 total dikurangi waktu tunggu di sisi server) sekitar 34 ms untuk Go berbanding sekitar 1,27 ms untuk Node - hampir 27×. Selisih data terkirim sebesar 27% (258 MB vs 203 MB) tidak bisa menjelaskan selisih waktu 27×, sehingga penyebabnya lebih mengarah ke load generator, bukan ke aplikasinya. Karena k6 dan kedua aplikasi berbagi satu laptop 8 GB, temuan itu saya tahan dulu sampai bisa diulang dengan load generator di mesin terpisah.',
+    en: 'At 100 VU, Node unexpectedly recorded a lower p95 latency than Go on both database endpoints. Before treating that as a result, I checked where the time was spent: on /products the off-server portion of the request (p95 total minus server-side waiting) was ~34 ms for Go against ~1.27 ms for Node, nearly 27×. A 27% difference in transferred data (258 MB vs 203 MB) cannot explain a 27× difference in time, which points to the load generator rather than the application. Because k6 and both apps shared a single 8 GB laptop, that finding was withheld until it can be re-run with the load generator on a separate machine.',
+    id: 'Pada 100 VU, Node secara tidak terduga mencatat p95 latency lebih rendah daripada Go di kedua endpoint database. Sebelum menganggapnya sebagai hasil, saya memeriksa ke mana waktunya habis: pada /products, bagian request di luar server (p95 total dikurangi waktu tunggu di sisi server) sekitar 34 ms untuk Go berbanding sekitar 1,27 ms untuk Node, hampir 27×. Selisih data terkirim sebesar 27% (258 MB vs 203 MB) tidak bisa menjelaskan selisih waktu 27×, sehingga penyebabnya lebih mengarah ke load generator, bukan ke aplikasinya. Karena k6 dan kedua aplikasi berbagi satu laptop 8 GB, temuan itu saya tahan dulu sampai bisa diulang dengan load generator di mesin terpisah.',
   },
   scope: [
     {
       module: { en: 'Endpoints under test', id: 'Endpoint yang diuji' },
       scenarios: [
         {
-          en: '/hello - pure CPU, no I/O (HTTP-handling baseline)',
-          id: '/hello - murni CPU, tanpa I/O (baseline penanganan HTTP)',
+          en: '/hello: pure CPU, no I/O (HTTP-handling baseline)',
+          id: '/hello: murni CPU, tanpa I/O (baseline penanganan HTTP)',
         },
         {
-          en: '/products - light database query (LIMIT 100)',
-          id: '/products - query database ringan (LIMIT 100)',
+          en: '/products: light database query (LIMIT 100)',
+          id: '/products: query database ringan (LIMIT 100)',
         },
         {
-          en: '/products-where-like - LIKE with a sequential scan (non-indexable)',
-          id: '/products-where-like - LIKE dengan sequential scan (tidak bisa diindeks)',
+          en: '/products-where-like: LIKE with a sequential scan (non-indexable)',
+          id: '/products-where-like: LIKE dengan sequential scan (tidak bisa diindeks)',
         },
         {
-          en: '/products-with-cache - Redis cache-aside',
-          id: '/products-with-cache - cache-aside Redis',
+          en: '/products-with-cache: Redis cache-aside',
+          id: '/products-with-cache: cache-aside Redis',
         },
       ],
     },
@@ -106,12 +106,12 @@ export const goVsNode: Project = {
       module: { en: 'Load levels', id: 'Tingkat beban' },
       scenarios: [
         {
-          en: '20 VU - workload character still dominates the gap',
-          id: '20 VU - karakter beban kerja masih mendominasi selisihnya',
+          en: '20 VU: workload character still dominates the gap',
+          id: '20 VU: karakter beban kerja masih mendominasi selisihnya',
         },
         {
-          en: '100 VU - endpoints converge to 1.19×–1.29× as shared resources saturate',
-          id: '100 VU - selisih antar endpoint menyempit ke 1,19×–1,29× saat resource bersama jenuh',
+          en: '100 VU: endpoints converge to 1.19× to 1.29× as shared resources saturate',
+          id: '100 VU: selisih antar endpoint menyempit ke 1,19× sampai 1,29× saat resource bersama jenuh',
         },
       ],
     },
@@ -182,8 +182,8 @@ export default function () {
     },
     {
       caption: {
-        en: 'One script covers every combination; the stack and load level come from env vars.',
-        id: 'Satu script menangani semua kombinasi; stack dan tingkat beban diambil dari env var.',
+        en: 'One script covers every combination, and the stack and load level come from env vars.',
+        id: 'Satu script menangani semua kombinasi. Stack dan tingkat beban diambil dari env var.',
       },
       lang: 'bash',
       code: `docker run --rm -i --network bench \\
@@ -262,7 +262,7 @@ go-api:
       label: { en: 'Functional checks passed', id: 'Check fungsional lolos' },
     },
     {
-      value: '1.19–1.65×',
+      value: { en: '1.19× to 1.65×', id: '1,19× sampai 1,65×' },
       label: { en: 'Go throughput lead', id: 'Keunggulan throughput Go' },
     },
     {
@@ -281,8 +281,8 @@ go-api:
         id: 'Chart dashboard benchmark: keunggulan throughput Go atas Node.js per endpoint, pada 20 VU dan 100 VU',
       },
       caption: {
-        en: "Throughput ratio, Go over Node.js. At 20 VU the gap swings by workload (1.65x down to 1.28x); at 100 VU every endpoint lands in a 1.19x-1.29x band. The lead narrows as load rises - the finding the raw throughput numbers alone do not show.",
-        id: 'Rasio throughput Go terhadap Node.js. Pada 20 VU selisihnya berayun tergantung workload (1,65x sampai 1,28x); pada 100 VU seluruh endpoint masuk rentang 1,19x-1,29x. Keunggulannya menyempit saat beban naik - temuan yang tidak terlihat dari angka throughput mentah saja.',
+        en: "Throughput ratio, Go over Node.js. At 20 VU the gap swings by workload (1.65x down to 1.28x). At 100 VU every endpoint lands between 1.19x and 1.29x. The lead narrows as load rises, which the raw throughput numbers alone do not show.",
+        id: 'Rasio throughput Go terhadap Node.js. Pada 20 VU selisihnya berayun tergantung workload (1,65x sampai 1,28x). Pada 100 VU seluruh endpoint masuk rentang 1,19x sampai 1,29x. Keunggulannya menyempit saat beban naik, sesuatu yang tidak terlihat dari angka throughput mentah saja.',
       },
     },
   ],

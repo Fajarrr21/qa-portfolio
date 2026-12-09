@@ -29,9 +29,9 @@ export const bug0006: Bug = {
     id: 'showError() mengacu ke variabel bernama error yang tidak pernah dideklarasikan di scope-nya, sehingga handler-nya melempar ReferenceError dan pengguna tidak diberi tahu apa pun.',
   },
   investigation: {
-    en: 'Low severity by itself, but worth logging because of where it sits: the code that only runs when something has already gone wrong. Failure paths get less attention than happy paths, and this one was written in a way that guarantees the user learns nothing at the exact moment they need an explanation. Surfaced because the suite filters uncaught exceptions by keyword instead of disabling them - a blanket uncaught:exception, () => false would have hidden it completely.',
-    id: 'Severity-nya rendah kalau berdiri sendiri, tapi layak dicatat karena letaknya: kode yang baru berjalan ketika sesuatu sudah terlanjur salah. Jalur kegagalan memang kurang diperhatikan dibanding jalur sukses, dan yang ini ditulis dengan cara yang menjamin pengguna tidak mendapat penjelasan apa pun justru saat ia paling membutuhkannya. Muncul karena suite-nya menyaring uncaught exception per keyword alih-alih mematikannya - satu baris uncaught:exception, () => false akan menyembunyikannya sepenuhnya.',
+    en: 'Low severity by itself, but worth logging because of where it sits: the code that only runs when something has already gone wrong. Failure paths get less attention than happy paths, and this one was written in a way that guarantees the user learns nothing at the exact moment they need an explanation. Surfaced because the suite filters uncaught exceptions by keyword instead of disabling them. A blanket uncaught:exception, () => false would have hidden it completely.',
+    id: 'Severity-nya rendah kalau berdiri sendiri, tapi layak dicatat karena letaknya: kode yang baru berjalan ketika sesuatu sudah terlanjur salah. Jalur kegagalan memang kurang diperhatikan dibanding jalur sukses, dan yang ini ditulis dengan cara yang menjamin pengguna tidak mendapat penjelasan apa pun justru saat ia paling membutuhkannya. Muncul karena suite-nya menyaring uncaught exception per keyword alih-alih mematikannya. Satu baris uncaught:exception, () => false akan menyembunyikannya sepenuhnya.',
   },
   evidence: [],
-  status: { en: 'Open - third-party application', id: 'Terbuka - aplikasi pihak ketiga' },
+  status: { en: 'Open (third-party application)', id: 'Terbuka (aplikasi pihak ketiga)' },
 };

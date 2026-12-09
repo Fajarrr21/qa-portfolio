@@ -33,9 +33,9 @@ export const bug0001: Bug = {
     id: 'Halaman tetap di URL yang sama dan server membalas HTTP 500 dengan pesan generik: "An internal error has occurred and has been logged."',
   },
   investigation: {
-    en: 'Two separate problems sit on top of each other. There is no session guard, and the failure that follows is not handled either - the application answers 500 rather than a redirect or a 401/403. A generic 500 also tells an attacker that the endpoint exists and reached application code. Covered by TC-LOGIN007, which is left failing rather than adjusted to accept the 500.',
-    id: 'Ada dua masalah yang menumpuk. Tidak ada guard sesi, dan kegagalan sesudahnya pun tidak ditangani - aplikasi membalas 500, bukan redirect atau 401/403. Pesan 500 generik juga memberi tahu penyerang bahwa endpoint-nya ada dan sudah mencapai kode aplikasi. Tercakup oleh TC-LOGIN007, yang dibiarkan gagal alih-alih disesuaikan supaya menerima 500.',
+    en: 'Two separate problems sit on top of each other. There is no session guard, and the failure that follows is not handled either: the application answers 500 rather than a redirect or a 401/403. A generic 500 also tells an attacker that the endpoint exists and reached application code. Covered by TC-LOGIN007, which is left failing rather than adjusted to accept the 500.',
+    id: 'Ada dua masalah yang menumpuk. Tidak ada guard sesi, dan kegagalan sesudahnya pun tidak ditangani: aplikasi membalas 500, bukan redirect atau 401/403. Pesan 500 generik juga memberi tahu penyerang bahwa endpoint-nya ada dan sudah mencapai kode aplikasi. Tercakup oleh TC-LOGIN007, yang dibiarkan gagal alih-alih disesuaikan supaya menerima 500.',
   },
   evidence: [],
-  status: { en: 'Open - third-party application', id: 'Terbuka - aplikasi pihak ketiga' },
+  status: { en: 'Open (third-party application)', id: 'Terbuka (aplikasi pihak ketiga)' },
 };

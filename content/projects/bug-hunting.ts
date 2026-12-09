@@ -17,7 +17,7 @@ export const bugHunting: Project = {
   label: 'Personal project',
   tags: ['Manual'],
   featured: false,
-  order: 8,
+  order: 9,
   // techStack tidak diterjemahkan (nama tool apa adanya).
   techStack: ['Cypress', 'Chrome DevTools'],
   metrics: [
@@ -34,17 +34,17 @@ export const bugHunting: Project = {
       id: 'Cacat dari dua pekerjaan. Enam berasal dari ParaBank, aplikasi demo perbankan publik milik Parasoft, ditemukan saat membangun suite automation untuknya. Lima berasal dari review kesesuaian desain, membandingkan antarmuka chat yang dikirim dengan berkas desainnya. Dicatat di sini alih-alih di dalam case study masing-masing karena menuliskan sebuah cacat adalah keterampilan yang berbeda dari menemukannya: suite membuktikan perilakunya salah, laporannyalah yang membuatnya bisa diperbaiki.',
     },
     {
-      en: 'Four of the eleven are reflected as tests deliberately left failing. Two were found by reading the application\'s own markup rather than by any test - the part automation cannot do for you.',
-      id: 'Empat dari sebelas tercermin sebagai test yang sengaja dibiarkan gagal. Dua ditemukan dengan membaca markup aplikasinya sendiri, bukan oleh test mana pun - bagian yang tidak bisa digantikan automation.',
+      en: 'Four of the eleven are reflected as tests deliberately left failing. Two were found by reading the application\'s own markup rather than by any test.',
+      id: 'Empat dari sebelas tercermin sebagai test yang sengaja dibiarkan gagal. Dua ditemukan dengan membaca markup aplikasinya sendiri, bukan oleh test mana pun.',
     },
     {
-      en: 'This is a selection, not the full log. Findings that were purely about spacing are left out, and defects found in the products I test at work are not published at all - those appear only as a total in the CARDS case study. A bug log is judged by how deeply one entry is understood, not by how long the list is.',
-      id: 'Ini pilihan, bukan catatan lengkapnya. Temuan yang murni soal jarak antar elemen tidak dimasukkan, dan cacat yang ditemukan di produk yang saya uji di tempat kerja tidak ditayangkan sama sekali - yang itu hanya muncul sebagai jumlah di case study CARDS. Catatan bug dinilai dari sedalam apa satu entri dipahami, bukan dari sepanjang apa daftarnya.',
+      en: 'This is a selection, not the full log. Findings that were purely about spacing are left out, and defects found in the products I test at work are not published at all. Those appear only as a total in the CARDS case study. A bug log is judged by how deeply one entry is understood, not by how long the list is.',
+      id: 'Ini pilihan, bukan catatan lengkapnya. Temuan yang murni soal jarak antar elemen tidak dimasukkan, dan cacat yang ditemukan di produk yang saya uji di tempat kerja tidak ditayangkan sama sekali. Yang itu hanya muncul sebagai jumlah di case study CARDS. Catatan bug dinilai dari sedalam apa satu entri dipahami, bukan dari sepanjang apa daftarnya.',
     },
   ],
   objective: {
-    en: 'Record each defect so that someone who has never seen it can reproduce it, understand why it matters, and judge how urgent it is - without asking a follow-up question.',
-    id: 'Mencatat tiap cacat supaya orang yang belum pernah melihatnya bisa mereproduksi, memahami kenapa itu penting, dan menilai seberapa mendesaknya - tanpa perlu bertanya lagi.',
+    en: 'Record each defect so that someone who has never seen it can reproduce it, understand why it matters, and judge how urgent it is, without asking a follow-up question.',
+    id: 'Mencatat tiap cacat supaya orang yang belum pernah melihatnya bisa mereproduksi, memahami kenapa itu penting, dan menilai seberapa mendesaknya, tanpa perlu bertanya lagi.',
   },
   strategy: [
     {
@@ -60,8 +60,8 @@ export const bugHunting: Project = {
       id: 'Cacat yang berakar sama tetap dicatat terpisah kalau perbaikan untuk satu belum tentu memperbaiki yang lain, dengan kaitannya disebutkan di bagian investigasi.',
     },
     {
-      en: 'The investigation field records what was checked to confirm this is a real defect rather than a misread - including, where relevant, why no automated test covers it.',
-      id: 'Bagian investigasi mencatat apa yang diperiksa untuk memastikan ini benar-benar cacat dan bukan salah baca - termasuk, kalau relevan, kenapa tidak ada test otomatis yang mencakupnya.',
+      en: 'The investigation field records what was checked to confirm this is a real defect rather than a misread, including, where relevant, why no automated test covers it.',
+      id: 'Bagian investigasi mencatat apa yang diperiksa untuk memastikan ini benar-benar cacat dan bukan salah baca, termasuk, kalau relevan, kenapa tidak ada test otomatis yang mencakupnya.',
     },
   ],
 };

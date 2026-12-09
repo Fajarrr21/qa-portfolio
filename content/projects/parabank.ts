@@ -13,8 +13,8 @@ export const parabank: Project = {
   slug: 'parabank',
   title: 'ParaBank Automation Testing',
   subtitle: {
-    en: 'UI and API automation for an online banking demo - with four tests left failing on purpose',
-    id: 'Automation UI dan API untuk aplikasi demo online banking - dengan empat test yang sengaja dibiarkan gagal',
+    en: 'UI and API automation for an online banking demo, with four tests left failing on purpose',
+    id: 'Automation UI dan API untuk aplikasi demo online banking, dengan empat test yang sengaja dibiarkan gagal',
   },
   label: 'Personal project',
   tags: ['Automation', 'API'],
@@ -45,13 +45,13 @@ export const parabank: Project = {
       id: 'ParaBank adalah aplikasi demo online banking milik Parasoft. Ia jadi target yang berguna justru karena tidak sempurna: transfer, pembayaran tagihan, pengajuan pinjaman, dan manajemen akun semuanya cukup berjalan untuk diotomasi, dan beberapa di antaranya rusak dengan cara yang layak ditangkap.',
     },
     {
-      en: 'The suite covers nine modules across UI and REST API. Forty-three test cases run in just over three minutes: thirty-nine pass, four fail. The four failures are not flaky tests or unfinished work - they are ParaBank behaving incorrectly, and they are left red on purpose. The published report below is that run, not a cleaned-up version of it.',
-      id: 'Suite ini mencakup sembilan modul di UI dan REST API. Empat puluh tiga test case berjalan dalam waktu sedikit di atas tiga menit: tiga puluh sembilan lulus, empat gagal. Keempat kegagalan itu bukan test yang flaky atau pekerjaan yang belum selesai - itu ParaBank yang berperilaku salah, dan sengaja dibiarkan merah. Laporan yang dipublikasikan di bawah adalah eksekusi itu, bukan versi yang sudah dirapikan.',
+      en: 'The suite covers nine modules across UI and REST API. Forty-three test cases run in just over three minutes: thirty-nine pass, four fail. The four failures are not flaky tests or unfinished work. They are ParaBank behaving incorrectly, and they are left red on purpose. The published report below is that run, not a cleaned-up version of it.',
+      id: 'Suite ini mencakup sembilan modul di UI dan REST API. Empat puluh tiga test case berjalan dalam waktu sedikit di atas tiga menit: tiga puluh sembilan lulus, empat gagal. Keempat kegagalan itu bukan test yang flaky atau pekerjaan yang belum selesai. Itu ParaBank yang berperilaku salah, dan sengaja dibiarkan merah. Laporan yang dipublikasikan di bawah adalah eksekusi itu, bukan versi yang sudah dirapikan.',
     },
   ],
   objective: {
     en: 'Build a suite that can be re-run any number of times without data collisions, verifies what the application actually sends rather than only what it displays, and reports application defects honestly instead of being tuned until it is green.',
-    id: 'Membangun suite yang bisa dijalankan berulang kali tanpa data bentrok, memverifikasi apa yang benar-benar dikirim aplikasi - bukan hanya yang ditampilkan - dan melaporkan cacat aplikasi apa adanya, bukan disetel sampai hijau.',
+    id: 'Membangun suite yang bisa dijalankan berulang kali tanpa data bentrok, memverifikasi apa yang benar-benar dikirim aplikasi (bukan hanya yang ditampilkan), dan melaporkan cacat aplikasi apa adanya, bukan disetel sampai hijau.',
   },
   scope: [
     {
@@ -101,26 +101,26 @@ export const parabank: Project = {
       id: 'Suite dirancang agar bisa dijalankan ulang. Database ParaBank direset sekali per eksekusi lewat task yang dimemoisasi di level Node, dan tiap spec mendaftarkan customer-nya sendiri dengan username ber-timestamp. Akun bersama john/demo sengaja tidak dipakai: saldonya berubah terus, dan saat pengembangan akun itu sempat hilang sama sekali sampai database direset.',
     },
     {
-      en: 'Preconditions that are not the thing under test - a second account, an existing transaction - are created through the REST API, so a broken UI elsewhere cannot fail a test about transfers. The UI flow is still what gets tested, and balances are cross-checked through the API so assertions do not rest on rendered text alone.',
-      id: 'Prasyarat yang bukan objek pengujian - akun kedua, transaksi yang sudah ada - dibuat lewat REST API, sehingga UI yang rusak di tempat lain tidak menggagalkan test tentang transfer. Yang diuji tetap alur UI-nya, dan saldo diperiksa silang lewat API supaya assertion tidak hanya bersandar pada teks di layar.',
+      en: 'Preconditions that are not the thing under test (a second account, an existing transaction) are created through the REST API, so a broken UI elsewhere cannot fail a test about transfers. The UI flow is still what gets tested, and balances are cross-checked through the API so assertions do not rest on rendered text alone.',
+      id: 'Prasyarat yang bukan objek pengujian (akun kedua, transaksi yang sudah ada) dibuat lewat REST API, sehingga UI yang rusak di tempat lain tidak menggagalkan test tentang transfer. Yang diuji tetap alur UI-nya, dan saldo diperiksa silang lewat API supaya assertion tidak hanya bersandar pada teks di layar.',
     },
     {
-      en: 'Intercept patterns are written as regular expressions, not globs. ParaBank injects ;jsessionid=... into form URLs, so a glob never matches and cy.wait() times out with "No request ever occurred" - which is exactly what happened before the patterns were changed.',
-      id: 'Pola intercept ditulis sebagai regex, bukan glob. ParaBank menyisipkan ;jsessionid=... ke URL form, sehingga glob tidak pernah cocok dan cy.wait() timeout dengan pesan "No request ever occurred" - persis yang terjadi sebelum polanya diganti.',
+      en: 'Intercept patterns are written as regular expressions, not globs. ParaBank injects ;jsessionid=... into form URLs, so a glob never matches and cy.wait() times out with "No request ever occurred", which is exactly what happened before the patterns were changed.',
+      id: 'Pola intercept ditulis sebagai regex, bukan glob. ParaBank menyisipkan ;jsessionid=... ke URL form, sehingga glob tidak pernah cocok dan cy.wait() timeout dengan pesan "No request ever occurred", persis yang terjadi sebelum polanya diganti.',
     },
     {
-      en: 'Empty-field expectations follow the application\'s real behaviour rather than one blanket rule: where validation is client-side, the assertion is that no request was sent at all; where it is server-side, the request is expected and what gets checked is the payload and the validation message that comes back.',
-      id: 'Ekspektasi untuk field kosong mengikuti perilaku asli aplikasi, bukan satu aturan pukul rata: kalau validasinya client-side, yang di-assert adalah tidak ada request terkirim sama sekali; kalau server-side, request memang diharapkan terkirim dan yang diperiksa adalah payload serta pesan validasi yang dibalas.',
+      en: 'Empty-field expectations follow the application\'s real behaviour rather than one blanket rule: where validation is client-side, the assertion is that no request was sent at all. Where it is server-side, the request is expected and what gets checked is the payload and the validation message that comes back.',
+      id: 'Ekspektasi untuk field kosong mengikuti perilaku asli aplikasi, bukan satu aturan pukul rata: kalau validasinya client-side, yang di-assert adalah tidak ada request terkirim sama sekali. Kalau server-side, request memang diharapkan terkirim dan yang diperiksa adalah payload serta pesan validasi yang dibalas.',
     },
     {
-      en: 'Uncaught exceptions are filtered by keyword, not switched off. ParaBank has JavaScript errors of its own; ignoring all of them would hide real defects, so only the known ones are allowed through and anything else still fails the test.',
-      id: 'Uncaught exception disaring per keyword, bukan dimatikan. ParaBank punya error JavaScript-nya sendiri; mengabaikan semuanya akan menyembunyikan cacat yang nyata, jadi hanya yang sudah dikenali yang dilewatkan dan sisanya tetap menggagalkan test.',
+      en: 'Uncaught exceptions are filtered by keyword, not switched off. ParaBank has JavaScript errors of its own. Ignoring all of them would hide real defects, so only the known ones are allowed through and anything else still fails the test.',
+      id: 'Uncaught exception disaring per keyword, bukan dimatikan. ParaBank punya error JavaScript-nya sendiri. Mengabaikan semuanya akan menyembunyikan cacat yang nyata, jadi hanya yang sudah dikenali yang dilewatkan dan sisanya tetap menggagalkan test.',
     },
   ],
   architecture: [
     {
       label: { en: 'GitHub Actions', id: 'GitHub Actions' },
-      note: { en: 'push & pull request, Node 22, Chrome', id: 'push & pull request, Node 22, Chrome' },
+      note: { en: 'push and pull request, Node 22, Chrome', id: 'push dan pull request, Node 22, Chrome' },
     },
     {
       label: { en: 'Database reset', id: 'Reset database' },
@@ -136,7 +136,7 @@ export const parabank: Project = {
     },
     {
       label: { en: 'Mochawesome report', id: 'Laporan Mochawesome' },
-      note: { en: 'screenshots & video on failure', id: 'screenshot & video saat gagal' },
+      note: { en: 'screenshots and video on failure', id: 'screenshot dan video saat gagal' },
     },
   ],
   snippets: [
@@ -174,8 +174,8 @@ export const parabank: Project = {
     },
     {
       caption: {
-        en: 'A negative test that survives timing. An earlier version passed while the application was in fact accepting the transfer: the DOM assertion ran before the AJAX response arrived. It now waits for the request, asserts the status, and cross-checks the balance through the API - a check that does not depend on render timing.',
-        id: 'Test negatif yang tahan terhadap timing. Versi awalnya lulus padahal aplikasinya justru menerima transfer: assertion DOM dievaluasi sebelum response AJAX tiba. Sekarang ia menunggu request, meng-assert status-nya, lalu memeriksa silang saldo lewat API - pemeriksaan yang tidak bergantung pada waktu render.',
+        en: 'A negative test that survives timing. An earlier version passed while the application was in fact accepting the transfer: the DOM assertion ran before the AJAX response arrived. It now waits for the request, asserts the status, and cross-checks the balance through the API, a check that does not depend on render timing.',
+        id: 'Test negatif yang tahan terhadap timing. Versi awalnya lulus padahal aplikasinya justru menerima transfer: assertion DOM dievaluasi sebelum response AJAX tiba. Sekarang ia menunggu request, meng-assert status-nya, lalu memeriksa silang saldo lewat API, pemeriksaan yang tidak bergantung pada waktu render.',
       },
       lang: 'js',
       code: `// KNOWN ISSUE (BUG-03): ParaBank menerima transfer dengan nominal negatif.
