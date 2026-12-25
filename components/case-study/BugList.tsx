@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import type { Bug, Severity } from '@/lib/types';
 import { ui } from '@/content/ui';
 import { type Locale, t, tList } from '@/lib/i18n';
@@ -24,7 +23,7 @@ export function SeverityBadge({ severity }: { severity: Severity }) {
 function BugField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</h4>
+      <h4 className="text-xs font-semibold font-mono text-muted">{label}</h4>
       <div className="mt-1.5 text-sm text-text">{children}</div>
     </div>
   );
@@ -36,7 +35,7 @@ function BugDetail({ bug, lang }: { bug: Bug; lang: Locale }) {
   return (
     <section
       id={bug.id}
-      className="scroll-mt-24 rounded border border-border bg-surface p-6"
+      className="scroll-mt-24 rounded-sm border border-border bg-surface p-6"
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className="font-mono text-sm text-muted">{bug.id}</span>
@@ -96,7 +95,7 @@ export function BugLog({ bugs, lang }: { bugs: Bug[]; lang: Locale }) {
           <li key={bug.id}>
             <a
               href={`#${bug.id}`}
-              className="group flex h-full flex-col rounded border border-border bg-surface p-5 transition-colors duration-150 hover:border-accent"
+              className="group flex h-full flex-col rounded-sm border border-border bg-surface p-5 transition-colors duration-150 hover:border-accent"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-muted">{bug.id}</span>
@@ -108,10 +107,6 @@ export function BugLog({ bugs, lang }: { bugs: Bug[]; lang: Locale }) {
               <p className="mt-1 text-sm text-muted">{t(bug.type, lang)}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent">
                 {t(ui.bug.viewDetail, lang)}
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
               </span>
             </a>
           </li>

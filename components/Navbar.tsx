@@ -203,7 +203,7 @@ export function Navbar({ lang }: { lang: Locale }) {
               );
             })}
             <div className="mt-1 border-t border-border pt-2">
-              <p className="px-2 py-1 text-xs font-medium uppercase tracking-wider text-muted">
+              <p className="px-2 py-1 text-xs font-medium font-mono text-muted">
                 {t(ui.nav.resume, lang)}
               </p>
               {resumeLinks.map((r) => (

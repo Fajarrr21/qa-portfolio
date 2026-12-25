@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="border-t border-border">
       <div className="container-page flex flex-col items-start justify-between gap-4 py-10 sm:flex-row sm:items-center">
         <p className="text-sm text-muted">
-          <span className="font-semibold text-text">{site.name}</span> · © {year}
+          <span className="font-semibold text-text">{site.name}</span>, © {year}
         </p>
         <ul className="flex items-center gap-5">
           {links.map(({ label, href, icon: Icon, external }) => (

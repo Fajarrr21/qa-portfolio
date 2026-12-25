@@ -31,7 +31,7 @@ function Sample({ sample, lang }: { sample: ArtifactSample; lang: Locale }) {
           const label = t(f.label, lang);
           return (
             <div key={i} className="sm:flex sm:gap-4">
-              <dt className="shrink-0 text-xs font-medium uppercase tracking-wider text-muted sm:w-36 sm:pt-0.5">
+              <dt className="shrink-0 text-xs font-medium font-mono text-muted sm:w-36 sm:pt-0.5">
                 {label}
               </dt>
               <dd className="mt-0.5 text-sm text-text sm:mt-0">{t(f.value, lang)}</dd>
@@ -78,7 +78,7 @@ function ArtifactBlock({
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           {artifact.facts.map((f, i) => (
             <div key={i} className="flex flex-col-reverse">
-              <dt className="text-xs uppercase tracking-wider text-muted">{t(f.label, lang)}</dt>
+              <dt className="text-xs font-mono text-muted">{t(f.label, lang)}</dt>
               <dd className="text-lg font-semibold tracking-tight text-text">
                 {t(f.value, lang)}
               </dd>
@@ -89,7 +89,7 @@ function ArtifactBlock({
 
       {artifact.outline && artifact.outline.length > 0 && (
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="text-sm font-semibold font-mono text-muted">
             {t(ui.artifacts.structure, lang)}
           </h3>
           <ol className="mt-4 max-w-3xl space-y-3 border-l border-border pl-5">
@@ -105,7 +105,7 @@ function ArtifactBlock({
 
       {artifact.columns && artifact.columns.length > 0 && (
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="text-sm font-semibold font-mono text-muted">
             {t(ui.artifacts.columns, lang)}{' '}
             <span className="font-normal normal-case tracking-normal">
               ({artifact.columns.length})
@@ -121,7 +121,7 @@ function ArtifactBlock({
 
       {artifact.highlights && artifact.highlights.length > 0 && (
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="text-sm font-semibold font-mono text-muted">
             {t(ui.artifacts.decisions, lang)}
           </h3>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -150,7 +150,7 @@ function ArtifactBlock({
 
       {artifact.samples && artifact.samples.length > 0 && (
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="text-sm font-semibold font-mono text-muted">
             {t(ui.artifacts.samples, lang)}
           </h3>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">

@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import '@/app/globals.css';
 import { Navbar } from '@/components/Navbar';
@@ -37,9 +37,17 @@ function personJsonLd(lang: Locale) {
   };
 }
 
-const inter = Inter({
+// Alasan pilihan font ada di DESIGN.md.
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -49,7 +57,7 @@ export function RootShell({ lang, children }: { lang: Locale; children: ReactNod
   return (
     // suppressHydrationWarning: skrip di bawah menambah data-theme pada <html>
     // sebelum React menghidrasi, jadi atribut server dan klien memang berbeda.
-    <html lang={lang} className={inter.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans antialiased">
         {/* Elemen pertama di body, dan harus tetap yang pertama: skrip sinkron
             menghentikan parsing sampai selesai, jadi data-theme sudah terpasang

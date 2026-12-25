@@ -49,7 +49,7 @@ export function BenchmarkChart({
       <div className="space-y-6">
         {chart.levels.map((level, li) => (
           <div key={li}>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
+            <p className="mb-3 text-xs font-semibold font-mono text-muted">
               {t(level.label, lang)}
             </p>
             <div className="space-y-3">

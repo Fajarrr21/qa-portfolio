@@ -34,11 +34,6 @@ export function getProjects(): Project[] {
   return ALL.filter(visible).sort((a, b) => a.order - b.order);
 }
 
-/** Project untuk Featured work di Home. */
-export function getFeaturedProjects(): Project[] {
-  return getProjects().filter((p) => p.featured);
-}
-
 /** Ambil satu project by slug (menghormati aturan draft). */
 export function getProject(slug: string): Project | undefined {
   return getProjects().find((p) => p.slug === slug);

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 /** Wadah konten dengan max-width 1100px + gutter 16px. */
@@ -13,14 +13,17 @@ export function Container({
   return <div className={`container-page ${className}`}>{children}</div>;
 }
 
-/** Kepala section: eyebrow + judul + deskripsi opsional. */
+/** Kepala section: label field (mono, opsional bernomor) + judul + deskripsi opsional. */
 export function SectionHeading({
   eyebrow,
+  index,
   title,
   description,
   id,
 }: {
   eyebrow?: string;
+  /** Nomor bagian ala laporan, mis. "02". */
+  index?: string;
   title: string;
   description?: string;
   id?: string;
@@ -28,7 +31,8 @@ export function SectionHeading({
   return (
     <div id={id} className="max-w-2xl scroll-mt-24">
       {eyebrow && (
-        <p className="mb-2 text-sm font-medium uppercase tracking-wider text-accent">
+        <p className="mb-2 font-mono text-sm text-accent">
+          {index && <span className="text-muted">{index} / </span>}
           {eyebrow}
         </p>
       )}
@@ -38,16 +42,16 @@ export function SectionHeading({
   );
 }
 
-/** Chip kecil (tag / metrik ringkas). */
+/** Chip kecil (tag / nama tool). */
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded border border-border bg-surface px-2.5 py-1 text-xs font-medium text-muted">
+    <span className="inline-flex items-center rounded-sm border border-border bg-surface px-2 py-0.5 font-mono text-xs text-muted">
       {children}
     </span>
   );
 }
 
-/** Link internal dengan panah kanan. */
+/** Link internal. Tanpa panah: panah hanya untuk link keluar situs (DESIGN.md). */
 export function ArrowLink({
   href,
   children,
@@ -58,13 +62,9 @@ export function ArrowLink({
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+      className="text-sm font-medium text-accent underline decoration-border underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-current"
     >
       {children}
-      <ArrowRight
-        size={16}
-        className="transition-transform duration-150 group-hover:translate-x-0.5"
-      />
     </Link>
   );
 }

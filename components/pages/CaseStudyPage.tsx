@@ -6,7 +6,7 @@ import { getProject } from '@/lib/projects';
 import { bugs } from '@/content/bugs';
 import { ui } from '@/content/ui';
 import { type Locale, localePath, t, tList } from '@/lib/i18n';
-import { Container, ButtonExternal, Chip } from '@/components/primitives';
+import { Container, ButtonExternal } from '@/components/primitives';
 import { ScopeTree } from '@/components/case-study/ScopeTree';
 import { FlowDiagram } from '@/components/case-study/FlowDiagram';
 import { CodeBlock } from '@/components/case-study/CodeBlock';
@@ -15,7 +15,26 @@ import { Evidence, visibleEvidence } from '@/components/case-study/Evidence';
 import { BenchmarkChart } from '@/components/case-study/BenchmarkChart';
 import { BugLog } from '@/components/case-study/BugList';
 
-function CaseSection({ title, children }: { title: string; children: ReactNode }) {
+// Dua bentuk section supaya ritme halaman mengikuti isinya (DESIGN.md):
+// "field" untuk prosa (label di kiri ala formulir laporan), "block" untuk data
+// (diagram, kode, grafik, log) yang butuh lebar penuh.
+function CaseSection({
+  title,
+  field = false,
+  children,
+}: {
+  title: string;
+  field?: boolean;
+  children: ReactNode;
+}) {
+  if (field) {
+    return (
+      <section className="grid gap-3 border-t border-border py-10 md:grid-cols-[200px_1fr] md:gap-10">
+        <h2 className="font-mono text-sm font-medium text-accent md:pt-1">{title}</h2>
+        <div>{children}</div>
+      </section>
+    );
+  }
   return (
     <section className="border-t border-border py-12">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
@@ -49,10 +68,10 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
 
         {/* Header */}
         <header className="mt-6">
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted">
+          <span className="inline-flex items-center gap-1.5 font-mono text-sm text-muted">
             {isProfessional && <Lock size={13} aria-hidden />}
             {isProfessional && project.professionalOrg
-              ? `${t(ui.project.professional, lang)} · ${project.professionalOrg}`
+              ? `${t(ui.project.professional, lang)}, ${project.professionalOrg}`
               : t(isProfessional ? ui.project.professional : ui.project.personal, lang)}
           </span>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -61,11 +80,7 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
           <p className="mt-2 text-lg text-muted">{t(project.subtitle, lang)}</p>
 
           {project.techStack.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.techStack.map((tech) => (
-                <Chip key={tech}>{tech}</Chip>
-              ))}
-            </div>
+            <p className="mt-5 font-mono text-sm text-muted">{project.techStack.join(' / ')}</p>
           )}
 
           {project.metrics.length > 0 && (
@@ -77,7 +92,7 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
                   // tampilannya tetap angka di atas label.
                   <div key={`${label}-${m.value}`} className="flex flex-col-reverse">
                     <dt className="text-sm text-muted">{label}</dt>
-                    <dd className="text-2xl font-semibold tracking-tight text-accent">
+                    <dd className="font-mono text-2xl font-semibold text-accent">
                       {m.value}
                     </dd>
                   </div>
@@ -100,7 +115,7 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
 
         {/* Overview */}
         {project.overview && project.overview.length > 0 && (
-          <CaseSection title={t(ui.caseStudy.overview, lang)}>
+          <CaseSection field title={t(ui.caseStudy.overview, lang)}>
             <div className="max-w-3xl space-y-4 text-muted">
               {tList(project.overview, lang).map((p, i) => (
                 <p key={i}>{p}</p>
@@ -111,14 +126,14 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
 
         {/* Objective */}
         {project.objective && (
-          <CaseSection title={t(ui.caseStudy.objective, lang)}>
+          <CaseSection field title={t(ui.caseStudy.objective, lang)}>
             <p className="max-w-3xl text-muted">{t(project.objective, lang)}</p>
           </CaseSection>
         )}
 
         {/* Benchmark design (go-vs-node) */}
         {project.benchmarkDesign && project.benchmarkDesign.length > 0 && (
-          <CaseSection title={t(ui.caseStudy.benchmarkDesign, lang)}>
+          <CaseSection field title={t(ui.caseStudy.benchmarkDesign, lang)}>
             <ul className="max-w-3xl space-y-2.5">
               {tList(project.benchmarkDesign, lang).map((b, i) => (
                 <li key={i} className="flex gap-3 text-muted">
@@ -139,7 +154,7 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
 
         {/* Test strategy */}
         {project.strategy && project.strategy.length > 0 && (
-          <CaseSection title={t(ui.caseStudy.strategy, lang)}>
+          <CaseSection field title={t(ui.caseStudy.strategy, lang)}>
             <ul className="max-w-3xl space-y-2.5">
               {tList(project.strategy, lang).map((s, i) => (
                 <li key={i} className="flex gap-3 text-muted">
@@ -153,7 +168,7 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
 
         {/* Measurement integrity (go-vs-node) */}
         {project.measurementIntegrity && (
-          <CaseSection title={t(ui.caseStudy.measurementIntegrity, lang)}>
+          <CaseSection field title={t(ui.caseStudy.measurementIntegrity, lang)}>
             <p className="max-w-3xl text-muted">{t(project.measurementIntegrity, lang)}</p>
           </CaseSection>
         )}
@@ -189,11 +204,11 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
           <CaseSection title={t(ui.caseStudy.findings, lang)}>
             <div className="grid gap-4 md:grid-cols-2">
               {project.findings.map((f, i) => (
-                <div key={i} className="rounded border border-border bg-surface p-6">
+                <div key={i} className="rounded-sm border border-border bg-surface p-6">
                   <h3 className="font-semibold">{t(f.title, lang)}</h3>
                   <p className="mt-2 text-sm text-muted">{t(f.body, lang)}</p>
                   <div className="mt-4 border-t border-border pt-3">
-                    <p className="text-xs font-medium uppercase tracking-wider text-accent">
+                    <p className="text-xs font-medium font-mono text-accent">
                       {t(ui.caseStudy.findingImpact, lang)}
                     </p>
                     <p className="mt-1.5 text-sm text-muted">{t(f.impact, lang)}</p>
@@ -227,7 +242,7 @@ export function CaseStudyPage({ slug, lang }: { slug: string; lang: Locale }) {
 
         {/* Links */}
         {project.links.length > 0 && (
-          <CaseSection title={t(ui.caseStudy.links, lang)}>
+          <CaseSection field title={t(ui.caseStudy.links, lang)}>
             <div className="flex flex-wrap gap-3">
               {project.links.map((l) => (
                 <ButtonExternal key={l.href} href={l.href}>

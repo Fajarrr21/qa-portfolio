@@ -6,7 +6,7 @@ export function NotFoundPage({ lang }: { lang: Locale }) {
   return (
     <section className="section">
       <Container>
-        <p className="text-sm font-medium uppercase tracking-wider text-accent">404</p>
+        <p className="text-sm font-medium font-mono text-accent">404</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
           {t(ui.notFound.title, lang)}
         </h1>

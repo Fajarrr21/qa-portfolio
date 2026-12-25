@@ -27,14 +27,16 @@ const config: Config = {
         'sev-low': 'var(--sev-low)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       maxWidth: {
         content: '1100px',
       },
+      // Radius menandai jenis elemen (DESIGN.md): aksi 6px, panel data 2px, kode 10px.
       borderRadius: {
-        DEFAULT: '10px',
+        DEFAULT: '6px',
+        sm: '2px',
         lg: '10px',
       },
       transitionDuration: {

@@ -1,66 +1,71 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import type { Project } from '@/lib/types';
 import { ui } from '@/content/ui';
 import { type Locale, localePath, t } from '@/lib/i18n';
-import { Chip } from './primitives';
 
 export function ProjectCard({
   project,
-  index,
   lang,
+  large = false,
 }: {
   project: Project;
-  index?: number;
   lang: Locale;
+  /** Kartu utama di Home: judul lebih besar dan semua metrik tampil. */
+  large?: boolean;
 }) {
   const href = localePath(`/work/${project.slug}`, lang);
   const github = project.links.find((l) => l.label === 'GitHub');
   const isProfessional = project.label === 'Professional work';
+  const metrics = large ? project.metrics : project.metrics.slice(0, 3);
 
   return (
-    <article className="group relative flex h-full flex-col rounded border border-border bg-surface p-6 transition-colors duration-150 hover:border-accent">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
-          {isProfessional && <Lock size={12} aria-hidden />}
-          {isProfessional && project.professionalOrg
-            ? `${t(ui.project.professional, lang)} · ${project.professionalOrg}`
-            : t(isProfessional ? ui.project.professional : ui.project.personal, lang)}
-        </span>
-        {typeof index === 'number' && (
-          <span className="text-sm font-semibold tabular-nums text-border">
-            {String(index).padStart(2, '0')}
-          </span>
-        )}
-      </div>
+    <article
+      className={`group relative flex h-full flex-col rounded-sm border border-border bg-surface transition-colors duration-150 hover:border-accent ${
+        large ? 'p-6 sm:p-8' : 'p-6'
+      }`}
+    >
+      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+        {isProfessional && <Lock size={12} aria-hidden />}
+        {isProfessional && project.professionalOrg
+          ? `${t(ui.project.professional, lang)}, ${project.professionalOrg}`
+          : t(isProfessional ? ui.project.professional : ui.project.personal, lang)}
+      </span>
 
-      <h3 className="text-lg font-semibold tracking-tight">
+      <h3
+        className={`mt-3 font-semibold tracking-tight ${large ? 'text-2xl sm:text-3xl' : 'text-lg'}`}
+      >
         <Link href={href} className="transition-colors group-hover:text-accent">
           <span className="absolute inset-0" aria-hidden />
           {t(project.title, lang)}
         </Link>
       </h3>
-      <p className="mt-1 text-sm text-muted">{t(project.subtitle, lang)}</p>
+      <p className={`mt-1 text-muted ${large ? 'max-w-2xl' : 'text-sm'}`}>
+        {t(project.subtitle, lang)}
+      </p>
 
-      {project.metrics.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.metrics.slice(0, 3).map((m, i) => (
-            <Chip key={i}>
-              <span className="font-semibold text-text">{m.value}</span>
-              <span className="ml-1 text-muted">{t(m.label, lang)}</span>
-            </Chip>
-          ))}
-        </div>
+      {metrics.length > 0 && (
+        <dl
+          className={`mt-5 grid gap-x-6 gap-y-3 ${large ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1'}`}
+        >
+          {metrics.map((m, i) => {
+            const label = t(m.label, lang);
+            return (
+              <div key={i} className={large ? 'flex flex-col-reverse' : 'flex flex-row-reverse items-baseline justify-end gap-2'}>
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd
+                  className={`font-mono font-semibold text-accent ${large ? 'text-2xl' : 'text-sm'}`}
+                >
+                  {m.value}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
       )}
 
-      <div className="relative mt-6 flex items-center gap-4 pt-2">
-        <span className="inline-flex items-center gap-1 text-sm font-medium text-accent">
-          {t(ui.project.viewCaseStudy, lang)}
-          <ArrowRight
-            size={16}
-            className="transition-transform duration-150 group-hover:translate-x-0.5"
-          />
-        </span>
+      <div className="relative mt-auto flex items-center gap-4 pt-6">
+        <span className="text-sm font-medium text-accent">{t(ui.project.viewCaseStudy, lang)}</span>
         {github && (
           <a
             href={github.href}
@@ -69,7 +74,7 @@ export function ProjectCard({
             className="relative z-10 inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-text"
           >
             GitHub
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={15} aria-hidden />
           </a>
         )}
       </div>

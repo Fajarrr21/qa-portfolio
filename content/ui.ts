@@ -37,9 +37,11 @@ export const ui = {
       en: 'Testing across the stack',
       id: 'Pengujian di seluruh lapisan sistem',
     },
-    featuredEyebrow: { en: 'Featured work', id: 'Proyek pilihan' },
-    featuredTitle: { en: 'Selected case studies', id: 'Studi kasus pilihan' },
-    viewAllWork: { en: 'View all work', id: 'Lihat semua proyek' },
+    // REVIEW(fajar): teks baru untuk redesign 25 Des 2026.
+    findingsTitle: { en: 'Highest-severity findings', id: 'Temuan dengan severity tertinggi' },
+    findingsAll: { en: 'Read all {n} bug reports', id: 'Baca semua {n} laporan bug' },
+    featuredEyebrow: { en: 'Case studies', id: 'Studi kasus' },
+    featuredTitle: { en: 'Every project, with its evidence', id: 'Semua proyek, lengkap dengan buktinya' },
     viewExperience: { en: 'View experience', id: 'Lihat pengalaman' },
     // Versi EN sengaja provokatif ("needs breaking"). Versi ID dibuat menjaga
     // energi yang sama tapi tanpa bahasa gaul - "sampai jebol" terasa terlalu
